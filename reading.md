@@ -7,11 +7,15 @@ sub_title: Books and other works I've read.
 
 | Book | Date finished |
 |:-----|--------------:|
+| Five Ways to Forgiveness (2015) | Dec 16, 2026 |
+| Kama Sutra (c. 300, trans. 1883) | Dec 12, 2026 |
+| Les Fiancés de l'Hiver (2013) | Dec 2, 2026 |
+| The Last Man (1826) | Nov 28, 2026 |
 | House of Leaves (2000) | Nov 12, 2026 |
-| The Epic of Gilgamesh (1200 BCE) | Oct 30, 2026 |
+| The Epic of Gilgamesh (c. 1200 BCE, trans. 1960) | Oct 30, 2026 |
 | The Umbrella (1952) | Oct 19, 2026 |
 | Hills like White Elephants (1927) | Oct 18, 2026 |
-| The Ruba'iyat of Omar Khayyam (1898) | Oct 12, 2026 |
+| The Ruba'iyat of Omar Khayyam (c. 1100, trans. 1898) | Oct 12, 2026 |
 | Deco for Divers: A Diver's Guide to Decompression Theory and Physiology (2008) | Oct 4, 2026 |
 | Old Water (1911) | Aug 31, 2026 |
 | The Rocking-Chair (1893) | Aug 31, 2026 |
