@@ -7,6 +7,7 @@ sub_title: Books and other works I've read.
 
 | Book | Date finished |
 |:-----|--------------:|
+| Pathogen Early Warning: A Progress Report & Path Forward (2022) | Dec 20, 2026 |
 | Five Ways to Forgiveness (2015) | Dec 16, 2026 |
 | Kama Sutra (c. 300, trans. 1883) | Dec 12, 2026 |
 | Les Fiancés de l'Hiver (2013) | Dec 2, 2026 |
