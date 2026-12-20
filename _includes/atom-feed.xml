@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+{%- comment -%}
+  Site-wide Atom feed: project posts plus monthly updates, newest first.
+  Served from /atom.xml and /feed.xml. jekyll-feed skips generating a feed
+  at site.feed.path when a page already exists there.
+{%- endcomment -%}
+{%- assign entries = site.posts | concat: site.updates | sort: "date" | reverse -%}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang | default: 'en' }}">
+  <generator uri="https://jekyllrb.com/" version="{{ jekyll.version }}">Jekyll</generator>
+  <link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml" />
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" />
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <id>{{ '/atom.xml' | absolute_url | xml_escape }}</id>
+  <title type="html">{{ site.title | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <author><name>{{ site.author.name | xml_escape }}</name></author>
+  <icon>{{ '/assets/icons/favicon.ico' | absolute_url }}</icon>
+  {%- for entry in entries limit: 20 %}
+  {%- assign body = entry.content -%}
+  {%- if body contains '<style>' -%}
+    {%- assign before = body | split: '<style>' | first -%}
+    {%- assign after = body | split: '</style>' | last -%}
+    {%- assign body = before | append: after -%}
+  {%- endif %}
+  <entry>
+    <title type="html">{{ entry.title | strip_html | normalize_whitespace | xml_escape }}</title>
+    <link href="{{ entry.url | absolute_url }}" rel="alternate" type="text/html" />
+    <published>{{ entry.date | date_to_xmlschema }}</published>
+    <updated>{{ entry.last_modified_at | default: entry.date | date_to_xmlschema }}</updated>
+    <id>{{ entry.url | absolute_url | xml_escape }}</id>
+    <author><name>{{ site.author.name | xml_escape }}</name></author>
+    {%- if entry.collection == "updates" %}
+    <category term="Updates" />
+    {%- else %}
+    {%- for category in entry.categories %}
+    <category term="{{ category | xml_escape }}" />
+    {%- endfor %}
+    {%- endif %}
+    <summary type="html">{{ entry.excerpt | strip_html | normalize_whitespace | truncate: 300 | xml_escape }}</summary>
+    <content type="html" xml:base="{{ entry.url | absolute_url | xml_escape }}">{{ body | strip | xml_escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>
