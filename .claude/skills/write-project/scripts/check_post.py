@@ -6,11 +6,14 @@ Usage: python3 check_post.py _posts/<post>.md
 Reports ERROR / WARN / INFO lines; never edits. Checks the filename, front
 matter (title, banner image exists, last_modified_at, future date), the
 .responsive-video <style> block, balanced Liquid braces and HTML tags, image
-lines (format, file exists, caption on the next line), Vimeo embeds, links to
+lines (format, file exists with exactly this case, committed to git under exactly this path, caption on the next line), Vimeo embeds, links to
 earlier updates and posts, American spellings, and leftover placeholders.
 """
 import datetime
+import os
 import re
+import subprocess
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -31,6 +34,48 @@ AMERICAN = re.compile(
 BRITISH_OK = {"size", "sized", "sizes", "seize", "seized", "prize", "prizes", "capsize", "baptize"}
 
 
+def tracked_files(repo):
+    """Paths git tracks or has staged, exactly as git stores them (case-sensitive)."""
+    try:
+        out = subprocess.run(["git", "-C", str(repo), "ls-files", "-z", "--cached", "assets"],
+                             capture_output=True, check=True).stdout
+        return {unicodedata.normalize("NFC", x) for x in out.decode("utf-8").split("\0") if x}
+    except Exception:
+        return None
+
+
+def exact_exists(repo, rel):
+    """Case-sensitive existence check. macOS ignores case, GitHub Pages doesn't."""
+    cur = repo
+    for part in Path(rel).parts:
+        try:
+            names = {unicodedata.normalize("NFC", n) for n in os.listdir(cur)}
+        except OSError:
+            return False
+        if unicodedata.normalize("NFC", part) not in names:
+            return False
+        cur = cur / part
+    return True
+
+
+def image_problem(repo, url, tracked):
+    """Return an error string for an /assets/... image path, or None if it is fine."""
+    rel = unicodedata.normalize("NFC", url.lstrip("/"))
+    f = repo / rel
+    if not f.exists():
+        return f"image {url} does not exist"
+    if not exact_exists(repo, rel):
+        real = next((n for n in os.listdir(f.parent) if n.lower() == f.name.lower()), "?")
+        return f"image {url} has the wrong case: the file on disk is '{real}' (GitHub Pages is case-sensitive)"
+    if tracked is not None and rel not in tracked:
+        other = next((t for t in tracked if t.lower() == rel.lower()), None)
+        if other:
+            return (f"git tracks this image as '{other}', not '{rel}' (case differs, so it 404s on the live site). "
+                    f"Fix with: git mv -f '{other}' '{rel}'")
+        return f"image {url} is not committed to git: stage it with the post (git add '{rel}') or it will 404 on the live site"
+    return None
+
+
 def main():
     if len(sys.argv) != 2:
         print(__doc__)
@@ -40,6 +85,7 @@ def main():
     text = post.read_text(encoding="utf-8")
     lines = text.splitlines()
     errors = 0
+    tracked = tracked_files(repo)
 
     def p(level, n, msg):
         nonlocal errors
@@ -78,6 +124,10 @@ def main():
                 near = [c.name for c in f.parent.glob("*") if c.stem[:6].lower() == f.stem[:6].lower()] if f.parent.exists() else []
                 hint = f" (did you mean {', '.join(near)}?)" if near else ""
                 p("ERROR", None, f"banner image.{key} {im.group(1)} does not exist{hint}")
+            else:
+                prob = image_problem(repo, im.group(1), tracked)
+                if prob:
+                    p("ERROR", None, f"banner image.{key}: {prob}")
     lm = re.search(r"^last_modified_at:\s*(\S+)", fm_text, re.M)
     today = datetime.date.today().isoformat()
     if not lm:
@@ -117,14 +167,18 @@ def main():
             elif not im:
                 p("ERROR", i, "image line is not in the form ![no-alignment]({{ '/assets/images/...' | absolute_url }})")
             else:
-                f = repo / im.group(1).lstrip("/")
-                if not f.exists():
-                    p("ERROR", i, f"image {im.group(1)} does not exist")
+                prob = image_problem(repo, im.group(1), tracked)
+                if prob:
+                    p("ERROR", i, prob)
             nxt = lines[i] if i < len(lines) else ""
             if nxt.strip() == "" and i + 1 < len(lines) and re.match(r"^\*.+\*\s*$", lines[i + 1]):
                 p("WARN", i, "blank line between image and caption (house style puts the caption on the very next line)")
             elif not re.match(r"^\*.+\*\s*$", nxt):
                 p("WARN", i, "image has no italic caption on the next line")
+        for src in re.findall(r"<img[^>]+src=\"\{\{ '(/assets/[^']+)'", line):
+            prob = image_problem(repo, src, tracked)
+            if prob:
+                p("ERROR", i, prob)
         for url in re.findall(r"https://jess-rapson\.com/updates/([0-9a-z-]+)/?", line):
             if not (repo / "_updates" / f"{url}.md").exists():
                 p("ERROR", i, f"link to update {url} but _updates/{url}.md does not exist")
