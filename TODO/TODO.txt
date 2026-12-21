@@ -1,7 +1,6 @@
 TODO
-- Create mentions section (for published works and shouts)
-- Create collections (for/or art, movies, books, travel)
 - Write post for new projects 
+	o Uzbek policy assistant
  	o Predicting wildfire risk
  	o Predicting global conflict
  	o Automating vulnerability assessments for disasters
@@ -13,9 +12,7 @@ TODO
 
 Website To Do
 
-- Fix RSS
 - Make donation page workable
-- Add contact me button with email
 - Drop down menu items
 - Create musings/writings section
 
@@ -54,7 +51,7 @@ o Conferences
 o Presentations
 	* Canada High Commission
 o Publications (include non-academic)
-o Mentions
+o Mentions ✓
 o Skills
 	* Technical (as in CV)
 	* Policy
