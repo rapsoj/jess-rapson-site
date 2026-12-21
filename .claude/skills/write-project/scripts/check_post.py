@@ -112,7 +112,9 @@ def main():
     for i, line in enumerate(lines[start_line:], start=start_line + 1):
         if "![" in line:
             im = re.match(r"^!\[no-alignment\]\(\{\{ '(/assets/images/[^']+)' \| absolute_url \}\}\)\s*$", line)
-            if not im:
+            if not im and re.match(r"^!\[[^\]]*\]\(https?://[^)]+\)\s*$", line):
+                p("WARN", i, "external image (e.g. a GIF reused from an update): fine if the update used it too, but it can break if the host removes it")
+            elif not im:
                 p("ERROR", i, "image line is not in the form ![no-alignment]({{ '/assets/images/...' | absolute_url }})")
             else:
                 f = repo / im.group(1).lstrip("/")
