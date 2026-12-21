@@ -859,3 +859,6 @@ a:hover,
   .btn { background: none; color: #000; }
   /* Hide the following elements on print ========================================================================== */
   .skip-links, .sidebar-toggle-wrapper, .sidebar, .title-area, .pager, .site-footer, .adsbygoogle { display: none !important; height: 1px; } }
+
+/* Images in posts and updates sit on their own line, so the italic caption on the next Markdown line always appears underneath (not beside narrow images). */
+.entry-content p > img { display: block; margin-bottom: 0.5em; }

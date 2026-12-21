@@ -90,6 +90,8 @@ Edit the post in place. Keep the front matter, the summary sentence, the `<style
 ![no-alignment]({{ '/assets/images/updates/2025/june/tents.png' | absolute_url }})
 *Caption in italics on the very next line.*
 ```
+- **Image paths are case-sensitive on the live site** (GitHub Pages), although macOS isn't. Copy each path exactly as git tracks it (`git ls-files assets/images/... | grep -i <name>`), including the extension case (`.JPG` ≠ `.jpg`). `check_post.py` reports an ERROR when a path's case doesn't match the file on disk, when git tracks the file under a different case (fix it with the `git mv -f` it suggests, which also fixes other pages that use the file), or when the image isn't committed. A new or renamed image has to be staged with the post.
+- Captions render underneath their image because of the `.entry-content p > img { display: block; }` rule at the end of `assets/stylesheets/main.css`. Keep the caption on the line straight after the image, with no blank line in between.
 - Rewrite each caption to fit its new place in the story, in the same dry voice, without claiming anything about the picture that the update didn't say. View the image with Read if you need to (after checking it isn't `dataless`).
 - Project-specific images the user supplies go in `assets/images/projects/<slug>/`.
 - Vimeo embeds from the updates can be reused with the standard `<div class="responsive-video">` block (the post's `<style>` block already supports it).

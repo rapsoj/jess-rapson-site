@@ -45,6 +45,7 @@ Build the chronological **source map** as in `write-project`, and mark which ite
 
 Merge the existing content and the new material into one story using `write-project`'s arc (opening, `# The Problem`, `# <what was tried / built>`, `# Results`, `# Impact`, lessons). The goal is a post that reads as if it was written in one go, with no "Update:" sections bolted on the end.
 
+- **Check every image path the post already uses**, as well as the new ones. `check_post.py` catches case mismatches and paths git tracks under a different case (see `write-project`'s Images section). Fix these with `git mv -f`, not by editing the path to match a broken file.
 - **Keep the existing text** wherever it still holds. Move it into the right section, and lightly edit it for flow, tense and British English. Keep its images (with captions on the very next line).
 - **Add the new material** where it belongs in the arc, with the update images that go with it. Don't repeat the same point or image twice.
 - **Update anything that has been superseded**: tense ("the plan is to test…" → "I tested…") only when an update confirms it happened, and the status of the work.
