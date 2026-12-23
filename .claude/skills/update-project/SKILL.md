@@ -1,6 +1,6 @@
 ---
 name: update-project
-description: Update an existing project post in _posts/, named by the user, with everything the monthly updates in _updates/ have said about the project since (or beyond) what the post already covers. It keeps and reworks the existing content and reuses images from the updates, restructuring the post into the same arc as write-project (problem, what was tried, what worked, results, impact, lessons and algorithmic governance). It may also refresh the Project Overview table, keeping it brief and in house style. When the run is done, it commits and pushes to the updates branch, which auto-merges into master (the live/main branch) and deploys. Use when the user asks to update, extend, add to, refresh or bring up to date a named project post or project page.
+description: Update an existing project post in _posts/, named by the user, with everything the monthly updates in _updates/ have said about the project since (or beyond) what the post already covers. It keeps and reworks the existing content and reuses images from the updates, restructuring the post into the same arc as write-project (problem, what was tried, what worked, results, impact, lessons and algorithmic governance). It may also refresh the Project Overview table, keeping it brief and in house style. When the run is done, it commits and pushes to the updates branch, which auto-merges into master (the live/main branch) and deploys. Use when the user asks to update, extend, add to, refresh or bring up to date a named project post or project page. Can also run in single-update mode, folding in just one named update (review-update uses this after publishing an update).
 ---
 
 # Update an existing project post from the monthly updates
@@ -13,6 +13,16 @@ This skill does exactly what **`write-project`** does (`.claude/skills/write-pro
 ```
 
 Read `STATE.md` first if it isn't already in context. Run `ls -lO` on a file before reading it: if it shows `dataless`, it's an iCloud placeholder, so ask the user to **Download Now** in Finder.
+
+## Single-update mode
+
+By default the skill looks at **every** update. In **single-update mode** it looks at **one** update only: the one being reviewed when `review-update` calls it, or one the user names ("update INFLOW from the July update"). Use it whenever a specific update is given as the source.
+
+In this mode everything below applies, with these changes:
+- **Step 3**: search only that update: `gather_sources.py <post> --only _updates/<file>.md` (add `--terms` for nicknames as usual). Read the whole update, not only the hits, but **don't read or draw on any other update or draft**. The source map has just this update in it.
+- **Step 4**: the existing post is the baseline. Add what this update says that's new, update anything it supersedes, and keep restructuring light: fit the new material into the existing arc rather than rewriting the post. Change an overview cell only if this update supports it.
+- **If the update adds nothing new** about the project (it only repeats what the post says, or the match was a false positive), make no edit and no commit, and say so in the report.
+- The commit message is `Update <project> project post from <Month YYYY> update`.
 
 ## 1. Find the post the user named
 

@@ -4,6 +4,7 @@
 Usage:
   python3 gather_sources.py _posts/<post>.md [--terms "word,phrase,..."]
                             [--drafts] [--full] [--min-score N (default 2)]
+                            [--only _updates/<file>.md]
 
 Search terms come from the post's tags, title and Project Overview table
 (generic words are dropped), plus anything passed with --terms. Each update in
@@ -13,7 +14,8 @@ headings, and each section is scored by how many distinct terms it mentions.
 Output, in date order: file, heading path, line range, score, matched terms,
 and the image and Vimeo lines in that section (with whether each image file
 exists). With --full, the section text is printed too. Reports only; never
-edits. Matching is crude: always read the hits and judge relevance yourself.
+edits. With --only, just that one update (or draft) file is searched, for
+runs that fold a single newly published update into a post. Matching is crude: always read the hits and judge relevance yourself.
 """
 import re
 import sys
@@ -111,7 +113,11 @@ def main():
         if k in args:
             opts[k] = True
             args.remove(k)
-    extra, min_score = [], 2
+    extra, min_score, only = [], 2, None
+    if "--only" in args:
+        i = args.index("--only")
+        only = Path(args[i + 1]).resolve()
+        del args[i:i + 2]
     if "--terms" in args:
         i = args.index("--terms")
         extra = [t.strip().lower() for t in args[i + 1].split(",") if t.strip()]
@@ -129,6 +135,10 @@ def main():
     files = sorted((repo / "_updates").glob("*.md"))
     if opts["--drafts"]:
         files += sorted((repo / "_drafts").glob("*.md"))
+    if only:
+        if not only.exists():
+            sys.exit(f"--only: {only} does not exist")
+        files = [only]
     patterns = {t: re.compile(r"(?<![A-Za-z])" + re.escape(t) + r"s?(?![A-Za-z])", re.I) for t in terms}
     hits = 0
     for f in files:

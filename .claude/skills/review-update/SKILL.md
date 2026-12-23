@@ -1,6 +1,6 @@
 ---
 name: review-update
-description: Review a monthly update draft in _drafts/ and publish it. Moves it into _updates/, fixes image paths, formatting and Markdown/Liquid syntax, copy-edits spelling (British English), grammar and flow while keeping Jess's voice, makes sure technical terms are explained or linked, then commits and pushes (after approval) so the live site updates. Use when the user asks to review, proofread, finish, publish or post an update or draft, or names a month's update.
+description: Review a monthly update draft in _drafts/ and publish it. Moves it into _updates/, fixes image paths, formatting and Markdown/Liquid syntax, copy-edits spelling (British English), grammar and flow while keeping Jess's voice, makes sure technical terms are explained or linked, then commits and pushes (after approval) so the live site updates. Afterwards it checks which existing project posts the update discusses and runs update-project on each, using only that update. Use when the user asks to review, proofread, finish, publish or post an update or draft, or names a month's update.
 ---
 
 # Review and publish a monthly update
@@ -119,3 +119,16 @@ Pushing to `updates` publishes the site: `.github/workflows/auto-merge.yml` merg
 - If the push is rejected because the remote is ahead, `git pull --rebase origin updates` and push again. If there's a conflict, stop and tell the user.
 - Report the commit hash and the live URL: `https://jess-rapson.com/updates/<file-without-.md>/`. Note that the Action takes a minute or two to deploy, and the user can check its progress in the repo's Actions tab (`gh run list --workflow auto-merge.yml --limit 1` if `gh` is set up).
 - Afterwards, update the "Current state" line in `STATE.md` (newest published update, any remaining drafts). Don't commit it.
+
+## 7. Bring the projects it mentions up to date
+
+Once the update is pushed, check whether it mentions or discusses any project that already has a post in `_posts/`, and fold what it says into those posts. Do this automatically, without asking first.
+
+1. List the candidate posts:
+   ```bash
+   python3 .claude/skills/write-project/scripts/projects_in_update.py _updates/<file>.md
+   ```
+   The matching is crude (generic words like *research* or *Canada* cause false hits), so **read the update yourself** and decide which projects it actually discusses. Look for nicknames, partners and follow-on work the terms miss too (e.g. *NileNet* or *MAPs* for INFLOW, *BioScanCast*). A passing mention counts if it says something new about the project (an outcome, a talk, a paper, a deployment, a setback). A word that merely matches doesn't.
+2. For each project it really discusses, run the **`update-project`** skill on that post in **single-update mode** (see that skill's "Single-update mode" section), with this update as the only source. Run them one after another; each run commits and pushes on its own.
+   - If the post is still a stub (`find_stubs.py` says `STUB`), skip it and mention it in the report instead: stubs are written up with `write-project` from all the updates, not one.
+3. In the final report, list the projects you updated (with their commit hashes), the ones you considered and rejected as false matches, and any stubs skipped. If nothing matched, say so.
