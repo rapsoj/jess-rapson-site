@@ -7,7 +7,9 @@ Usage:
                             [--only _updates/<file>.md]
 
 Search terms come from the post's tags, title and Project Overview table
-(generic words are dropped), plus anything passed with --terms. Each update in
+(generic words are dropped), the post's own slug (so updates that link to the
+post match), the specific pages the post links to (e.g. its published report),
+plus anything passed with --terms. Each update in
 _updates/ (and _drafts/ with --drafts) is split into sections at its #/##/###
 headings, and each section is scored by how many distinct terms it mentions.
 
@@ -72,7 +74,20 @@ def derive_terms(post_text):
             terms.add(lw)
     acronyms = set(re.findall(r"\(([A-Z][A-Za-z]{1,7})s?\)", body))
     terms |= {a.lower() for a in acronyms}
+    # Specific pages the post links to (a published report, a repo, a tool):
+    # an update that links the same page is talking about the project, even
+    # if it uses none of the post's words.
+    for url in re.findall(r"\]\((https?://[^)\s]+)\)|^(https?://\S+)$", body, re.M):
+        url = (url[0] or url[1]).split("#")[0].rstrip("/")
+        if not re.search(r"wikipedia\.org|doi\.org|jess-rapson\.com/updates", url) and url.count("/") > 3:
+            terms.add(url.lower().split("://", 1)[1])
     return {t for t in terms if t not in GENERIC and len(t) > 1}
+
+
+def post_slug(post):
+    """The slug part of the post's URL (filename minus the date), which an
+    update linking to the post will contain."""
+    return re.sub(r"^\d{4}-\d{2}-\d{2}-", "", post.stem).lower()
 
 
 def sections(path):
@@ -128,7 +143,7 @@ def main():
         del args[i:i + 2]
     post = Path(args[0]).resolve()
     repo = post.parent.parent
-    terms = derive_terms(post.read_text(encoding="utf-8")) | set(extra)
+    terms = derive_terms(post.read_text(encoding="utf-8")) | set(extra) | {post_slug(post)}
     print("Search terms:", ", ".join(sorted(terms)))
     print("(Re-run with --terms to add project nicknames, people, places or acronyms the updates use.)\n")
 

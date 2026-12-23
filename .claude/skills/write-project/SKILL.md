@@ -28,6 +28,7 @@ python3 .claude/skills/write-project/scripts/gather_sources.py _posts/<file>.md 
 
 The script turns the post's tags, title, client and acronyms into search terms. It scores every `#`/`##` section of every update (and draft, with `--drafts`) and lists the matching sections with their images and Vimeo IDs.
 
+- **Look for indirect mentions, not just keywords.** The script also matches the post's own URL slug (an update linking to the post) and the specific pages the post links to (e.g. its published report), because updates often refer to a project only that way ("my G7 policy paper", a link to the report). Also check for **companion projects**: when an update discusses this project alongside another (two policy briefs written together, a tool built for one client and reused for another), read the whole passage, because it usually covers both.
 - **Widen the net.** Updates often call a project something other than its post title: a nickname (*TentNetFA*, *BioScanCast*), a place, a partner organisation, a collaborator's name, or "AGF project". Rerun with `--terms "a,b,c"` using names you spot in the first hits, and try `--min-score 1` if coverage looks thin.
 - **Read each relevant update section in full** (`--full`, or Read the file at the line range), including the surrounding sections. Projects often get a passing mention under "Old Projects", "Things Ongoing", "Wrapping Up" or similar. Also look at the next update after the last hit, in case the project is mentioned there without the key terms.
 - **Drafts in `_drafts/` are unpublished, rough notes.** Use them only as hints. Don't put facts that appear only in a draft into the post (it gets pushed live). List them in the report instead.
@@ -62,7 +63,7 @@ The site's through-line is **government by algorithm**: when and how algorithms 
 - accountability, legitimacy and evidence standards when algorithms inform public or legal decisions
 - capacity: algorithms as a way for under-resourced institutions to do what they otherwise can't
 
-Pick the one to three that the material actually supports, and say them in Jess's voice. Earlier updates or posts that make the same point can be linked (full URL). Don't moralise or tack on generic AI-ethics paragraphs.
+Pick the one to three that the material actually supports, and say them in Jess's voice, as prose paragraphs (never a bulleted list with bold lead-ins). Earlier updates or posts that make the same point can be linked (full URL). Don't moralise or tack on generic AI-ethics paragraphs.
 
 ## 4. Write it
 
@@ -76,6 +77,8 @@ Edit the post in place. Keep the front matter, the summary sentence, the `<style
 - Fix obvious typos in the summary sentence and overview table (e.g. "by by").
 
 **Voice**: write it so it reads like Jess wrote it, because she did, in the updates. Use first person ("I", "we", "my collaborator, [Name](link)"), conversational and candid, with dry humour, asides in parentheses and the occasional "yikes". Be honest about what didn't work. **Reuse her own sentences and phrasing from the updates where they work**, smoothing tense ("I will be hiring" → "I hired") only when a later update confirms that it happened. Don't promote plans into facts.
+
+**No bold lead-ins, ever.** Never write a bullet or numbered list whose items start with bold text (`- **Domain knowledge wins.** ...`, `1. **Temporal**: ...`). It reads as AI-generated. Lessons, stages of a model and lists of findings are written as ordinary paragraphs, with a short topic sentence doing the work the bold text would have done. A plain list (no bold) is fine only for things that really are lists, such as a set of recommendations quoted from a report. `check_post.py` reports bold-led list items as an ERROR.
 
 **British English, always.** Everything you write in the post (prose, captions, headings, the summary sentence and the overview table) uses British spelling and usage. This applies to sentences reused from the updates as well, since they occasionally slip.
 - *-ise/-isation* (synthesise, organise, prioritise, optimise, organisation), *-our* (behaviour, colour, favourite, labour, neighbour), *-re* (centre, metre, theatre), doubled *l* (modelling, labelled, travelled, cancelled), *-ce* nouns (licence, defence, practice / practise as the verb), *analyse*, *catalogue*, *grey*, *programme* (but computer *program*), *sceptical*, *ageing*, *judgement*, *towards*, *autumn* rather than *fall*, *mum*.

@@ -14,9 +14,16 @@ This skill does exactly what **`write-project`** does (`.claude/skills/write-pro
 
 Read `STATE.md` first if it isn't already in context. Run `ls -lO` on a file before reading it: if it shows `dataless`, it's an iCloud placeholder, so ask the user to **Download Now** in Finder.
 
+## Updating all projects
+
+When the user asks to update **all** (or several) projects, go through **every** post in `_posts/`, stubs included. Don't triage by keyword alone: run `gather_sources.py` for each post and read the hits, since many projects are only mentioned through a link to the post or its report, or alongside a companion project.
+- A post with content: run this skill on it.
+- A **stub** (`find_stubs.py` says `STUB`) that the updates discuss: run **`write-project`** on it. Don't skip it.
+- A post the updates say nothing new about: leave it, and list it in the report as checked with nothing to add.
+
 ## Single-update mode
 
-By default the skill looks at **every** update. In **single-update mode** it looks at **one** update only: the one being reviewed when `review-update` calls it, or one the user names ("update INFLOW from the July update"). Use it whenever a specific update is given as the source.
+By default the skill looks at **every** update. In **single-update mode** it looks at **one** update only: the one being reviewed when `review-update` calls it, or one the user names ("update INFLOW from the July update"). Use it whenever a specific update is given as the source. If the post is a stub, run `write-project` instead (it needs all the updates, not just one).
 
 In this mode everything below applies, with these changes:
 - **Step 3**: search only that update: `gather_sources.py <post> --only _updates/<file>.md` (add `--terms` for nicknames as usual). Read the whole update, not only the hits, but **don't read or draw on any other update or draft**. The source map has just this update in it.

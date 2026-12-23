@@ -64,6 +64,8 @@ The script only reports; it never edits. It checks the filename and front matter
 
 Edit the way a careful friend would, not a ghostwriter. **Preserve the tone**: first person, conversational, dry humour, asides in parentheses, the occasional "yikes". Keep her jokes, opinions and structure.
 
+Never turn prose into a bulleted or numbered list whose items start with bold text (`- **Point.** ...`). It reads as AI-generated. If a draft already has one, suggest rewriting it as prose.
+
 - **Spelling: British English throughout.** Correct every American (or Canadian-only) spelling to British, for example:
   - *-ise/-isation*, not *-ize/-ization*: synthesise, organise, realise, prioritise, optimise, organisation
   - *-our*, not *-or*: behaviour, colour, favourite, neighbour, labour
@@ -130,5 +132,5 @@ Once the update is pushed, check whether it mentions or discusses any project th
    ```
    The matching is crude (generic words like *research* or *Canada* cause false hits), so **read the update yourself** and decide which projects it actually discusses. Look for nicknames, partners and follow-on work the terms miss too (e.g. *NileNet* or *MAPs* for INFLOW, *BioScanCast*). A passing mention counts if it says something new about the project (an outcome, a talk, a paper, a deployment, a setback). A word that merely matches doesn't.
 2. For each project it really discusses, run the **`update-project`** skill on that post in **single-update mode** (see that skill's "Single-update mode" section), with this update as the only source. Run them one after another; each run commits and pushes on its own.
-   - If the post is still a stub (`find_stubs.py` says `STUB`), skip it and mention it in the report instead: stubs are written up with `write-project` from all the updates, not one.
-3. In the final report, list the projects you updated (with their commit hashes), the ones you considered and rejected as false matches, and any stubs skipped. If nothing matched, say so.
+   - If the post is still a stub (`find_stubs.py` says `STUB`), run **`write-project`** on it instead (stubs are written up from all the updates, not just this one). Don't skip it.
+3. In the final report, list the projects you updated (with their commit hashes), the ones you considered and rejected as false matches, and any stubs written up. If nothing matched, say so.
