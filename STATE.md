@@ -46,7 +46,7 @@ The repo is under `~/Desktop`, which syncs with iCloud. Many files are **cloud-o
 ## Common changes
 
 ### Monthly update (the most frequent change)
-Use the **`review-update`** skill (`.claude/skills/review-update/`). It moves a draft into `_updates/`, fixes paths, formatting and prose, and then commits and pushes once the user approves. `scripts/check_update.py <file>` runs the mechanical checks on its own.
+Use the **`review-update`** skill (`.claude/skills/review-update/`). It moves a draft into `_updates/`, fixes paths, formatting and prose, and then commits and pushes once the user approves. `scripts/check_update.py <file>` runs the mechanical checks on its own. After pushing, it runs `write-project/scripts/projects_in_update.py` to find the project posts the update discusses and runs `update-project` in single-update mode on each.
 
 1. Drafts go in `_drafts/` (for example, `_drafts/2026-07-31-july.md`). Drafts are **not published**.
 2. To publish, move the file to `_updates/YYYY-MM-DD-<month>.md`. Name it after the **last day of the month** (for example, `2026-07-31-july.md`). URL: `/updates/<filename-without-.md>/`.
@@ -75,7 +75,7 @@ Use the **`review-update`** skill (`.claude/skills/review-update/`). It moves a 
 - Front matter: `title`, `image.path` and `image.thumbnail` (`/assets/images/projects/<slug>.jpg`), `image.credit.name`/`url` (the banner artwork is credited to ArtStation artists), `categories` (for example, `Prediction`), `tags`, and `last_modified_at`.
 - Extra images go in `assets/images/projects/<slug>/`.
 - To turn a stub post (overview table only) into a full write-up from the monthly updates, use the **`write-project`** skill (`.claude/skills/write-project/`). `scripts/find_stubs.py` lists stub posts, and `scripts/gather_sources.py` finds where the updates discuss a project. When a run finishes, it commits and pushes to `updates` automatically, which publishes the post.
-- To extend an existing project post that is named by the user with later material from the updates (and refresh its overview table), use the **`update-project`** skill (`.claude/skills/update-project/`). It shares `write-project`'s scripts and rules, and also pushes automatically.
+- To extend an existing project post that is named by the user with later material from the updates (and refresh its overview table), use the **`update-project`** skill (`.claude/skills/update-project/`). It shares `write-project`'s scripts and rules, and also pushes automatically. With a named update it runs in single-update mode (`gather_sources.py --only`), looking at that update alone.
 
 ### Art gallery
 - Add the image to `assets/images/creative/art/`, then add a `- src: /assets/images/creative/art/<file>` entry to `_data/art.yml`. `alt` and `caption` are optional.
