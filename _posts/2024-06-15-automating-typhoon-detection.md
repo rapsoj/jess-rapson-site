@@ -38,9 +38,6 @@ So, two days of focused programming later, I finished StormSpyder.
 
 # The Problem
 
-![no-alignment]({{ '/assets/images/projects/automating-typhoon-detection/title-card.png' | absolute_url }})
-*StormSpyder: storm forecasts in, a short list of who's at risk out.*
-
 StormSpyder is a web scraping tool designed to access the latest tropical storm data from the European Centre for Medium-Range Weather Forecasts (ECMWF), detecting strike probabilities for tropical storms, tropical cyclones, and hurricanes up to nine days in advance. This information is then cross-referenced with a 2.5km resolution population map, producing calculations of the expected impact of the storm event on local populations. Results are then emailed to key parties on the StormSpyder mailing list.
 
 The ECMWF's forecasts are excellent, but they don't provide a concise summary of active threats to populations, which makes it difficult for humanitarian agencies to respond quickly to forecasted events. This tool is intended for use by humanitarian and global development agencies to provide a concise summary of storm events which might merit humanitarian response.
