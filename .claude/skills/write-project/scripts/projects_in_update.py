@@ -5,7 +5,7 @@ Usage:
   python3 projects_in_update.py _updates/<file>.md [--min-score N (default 2)]
 
 For every post, search terms are derived exactly as gather_sources.py does
-(tags, title, client, acronyms), and each #/##/### section of the update is
+(tags, title, client, acronyms, the post's slug and the pages it links to), and each #/##/### section of the update is
 scored by how many distinct terms it mentions. Posts with at least one section
 at or above --min-score are listed with the matching headings and terms,
 strongest first. Reports only; never edits. Matching is crude: read the
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gather_sources import derive_terms, sections  # noqa: E402
+from gather_sources import derive_terms, post_slug, sections  # noqa: E402
 
 
 def main():
@@ -35,7 +35,7 @@ def main():
     secs = sections(update)
     results = []
     for post in sorted((repo / "_posts").glob("*.md")):
-        terms = derive_terms(post.read_text(encoding="utf-8"))
+        terms = derive_terms(post.read_text(encoding="utf-8")) | {post_slug(post)}
         pats = {t: re.compile(r"(?<![A-Za-z])" + re.escape(t) + r"s?(?![A-Za-z])", re.I) for t in terms}
         hits = []
         for heading, a, b, buf in secs:

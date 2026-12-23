@@ -192,6 +192,8 @@ def main():
         for m in AMERICAN.finditer(prose):
             if m.group(0).lower() not in BRITISH_OK:
                 p("WARN", i, f"American spelling? '{m.group(0)}' (use British English unless it's a proper noun, quote, title or 'program' for software)")
+        if re.match(r"^\s*([-*+]|\d+[.)])\s+(\*\*|__)", line):
+            p("ERROR", i, "list item starts with bold text (reads as AI-generated): rewrite as prose, or as a plain list with no bold lead-in")
         if re.match(r"^\s*[-*] ", line) and not re.match(r"^\s*\*[^*]+\*\s*$", line):
             p("INFO", i, "bullet point: make sure it's a real list, not leftover notes")
 

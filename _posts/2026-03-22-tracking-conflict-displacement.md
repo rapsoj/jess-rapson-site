@@ -222,10 +222,10 @@ The model is open source on [GitHub](https://github.com/algorithmicgovernance/Te
 
 # Lessons
 
-A few things I'm taking away from this one:
+The labels were the real problem here, not the model. Our first attempts tried to engineer around bad annotations, and what actually worked was a month of focused re-annotation by 40 volunteers, plus a simple CNN that could afford to be simple. A lot of human labour sits underneath this "automated" system.
 
-- **The labels were the real problem, not the model.** Our first attempts tried to engineer around bad annotations; what actually worked was a month of focused re-annotation by 40 volunteers, plus a simple CNN that could afford to be simple. The "automated" system rests on a lot of human labour.
-- **Domain knowledge beats domain-neutral engineering.** The biggest single improvement, giving the model the pre-war image, came from doing the annotations myself and seeing how humans actually tell a tent from a white roof.
-- **Measure what the end users care about, and shape the errors for them.** Forensic Architecture and OCHA need accurate counts per neighbourhood, not a headline pixel score. And since Forensic Architecture cleans up the outputs by hand anyway, a model that errs slightly towards overcounting is more useful than one that quietly misses tents: false positives are easy to delete, missed tents are invisible.
-- **Evidence standards matter when algorithms inform legal decisions.** Accusations this serious demand rigorous evidence, which is why we checked the model against blind hand counts rather than eyeballing it, and why the final outputs still go through Forensic Architecture's own clean-up.
+The biggest single improvement, giving the model the pre-war image, came from doing the annotations myself and seeing how a human actually tells a tent from a white roof. That's domain knowledge doing what domain-neutral engineering couldn't.
 
+It also mattered to measure what the end users care about, and to shape the errors around them. Forensic Architecture and OCHA need accurate counts per neighbourhood, not a headline pixel score. And since Forensic Architecture cleans up the outputs by hand anyway, a model that errs slightly towards overcounting is more useful than one that quietly misses tents: false positives are easy to delete, but missed tents are invisible.
+
+Finally, accusations this serious demand rigorous evidence. That's why we checked the model against blind hand counts rather than eyeballing it, and why the final outputs still go through Forensic Architecture's own clean-up before anyone relies on them.

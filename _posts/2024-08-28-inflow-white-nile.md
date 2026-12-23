@@ -19,7 +19,7 @@ tags:
   - spatio-temporal
   - forecasting
   
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-23
 ---
 
 I built a two-stage neural network to automatically predict extreme out-of-sample inundation extent in the White Nile basin in South Sudan using satellite data from open sources.
@@ -93,10 +93,9 @@ One of the core improvements turned out to be a very simple one, borrowed from b
 ![no-alignment]({{ '/assets/images/updates/2025/october/dphil3.png' | absolute_url }})
 *Before differencing, the test data (orange) looks nothing like the training data (blue) and contains 35 values more than five standard deviations outside it. After differencing, it contains none.*
 
-The final model, INFLOW-AI, works in two stages:
+The final model, INFLOW-AI, works in two stages. First, a temporal model: a [transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) predicts the percentage of the total area that will be flooded in each dekad (a roughly ten-day period). Uncertainty comes from [Monte Carlo dropout](https://arxiv.org/abs/1506.02142), which gives a best case, a likely case and a worst case.
 
-1. **Temporal**: a [transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) predicts the percentage of the total area that will be flooded in each dekad (a roughly ten-day period). Uncertainty comes from [Monte Carlo dropout](https://arxiv.org/abs/1506.02142), which gives a best case, a likely case and a worst case.
-2. **Spatial**: a ConvLSTM trained on spatio-temporal data for the region, split into overlapping patches. Its inputs are the first principal component of highly correlated [HydroBASINS](https://www.hydrosheds.org/products/hydrobasins) data, elevation, inundation patterns, rainfall, and soil moisture. It predicts the probability of each pixel being flooded, then the patches are stitched together and filled in order of descending probability until the percentage predicted by the temporal model is reached.
+Second, a spatial model: a ConvLSTM trained on spatio-temporal data for the region, split into overlapping patches. Its inputs are the first principal component of highly correlated [HydroBASINS](https://www.hydrosheds.org/products/hydrobasins) data, elevation, inundation patterns, rainfall, and soil moisture. It predicts the probability of each pixel being flooded, then the patches are stitched together and filled in order of descending probability until the percentage predicted by the temporal model is reached.
 
 The spatial model was the harder of the two to evaluate. Unlike the temporal model, there was no existing baseline model to compare it to, so for [a long time](https://jess-rapson.com/updates/2024-09-30-september/) the only comparisons available were default baselines like the persistence model (predict the same flooding as the previous dekad) and the constant-fill model (predict the same area of flooding as the temporal model, filling in the regions that are historically more likely to be flooded first). Both of these are quite bad, and thus quite easy to beat, which can misleadingly make a model look better than it actually is. I avoided showing the spatial results too much in meetings until I could assess them more honestly.
 
