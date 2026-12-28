@@ -19,7 +19,7 @@ tags:
   - spatio-temporal
   - forecasting
   
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-28
 ---
 
 I built a two-stage neural network to automatically predict extreme out-of-sample inundation extent in the White Nile basin in South Sudan using satellite data from open sources.
@@ -30,7 +30,7 @@ I built a two-stage neural network to automatically predict extreme out-of-sampl
 | **Model** | A two-stage neural network (a temporal transformer and a spatial ConvLSTM) producing temporal and spatial predictions of inundation in South Sudan |
 | **Client** | University of Reading |
 | **Status** | Complete |
-| **Outcome** | Produced live predictions of flooding from the 2024 flood season, deployed both models on JASMIN, informed UNHCR and MSF decision-making and an IFRC Early Action Protocol, and published the methodology paper |
+| **Outcome** | Produced live predictions of flooding from the 2024 flood season, deployed both models on JASMIN, informed UNHCR and MSF decision-making and an IFRC Early Action Protocol that releases funding to the South Sudan Red Cross, and published the methodology paper |
 
 In [June 2024](https://jess-rapson.com/updates/2024-06-29-june/), I was invited to an emergency flood forecasting workshop at the University of Reading, where a group of climate scientists (and me) brainstormed new ways to better forecast flooding in the White Nile river basin in South Sudan. I came out of it with a new project, and within a few weeks had a preliminary model: a [ConvLSTM](https://arxiv.org/abs/1506.04214) (convolutional long short-term memory) network that uses the spatio-temporal structure of past flood inundation data. Basically, the model looks at the historical flood patterns and predicts where the water will go next.
 
@@ -93,7 +93,7 @@ One of the core improvements turned out to be a very simple one, borrowed from b
 ![no-alignment]({{ '/assets/images/updates/2025/october/dphil3.png' | absolute_url }})
 *Before differencing, the test data (orange) looks nothing like the training data (blue) and contains 35 values more than five standard deviations outside it. After differencing, it contains none.*
 
-The final model, INFLOW-AI, works in two stages. First, a temporal model: a [transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) predicts the percentage of the total area that will be flooded in each dekad (a roughly ten-day period). Uncertainty comes from [Monte Carlo dropout](https://arxiv.org/abs/1506.02142), which gives a best case, a likely case and a worst case.
+The model I originally deployed, INFLOW-AI, works in two stages (I've since changed some of the details, more on that below). First, a temporal model: a [transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) predicts the percentage of the total area that will be flooded in each dekad (a roughly ten-day period). Uncertainty comes from [Monte Carlo dropout](https://arxiv.org/abs/1506.02142), which gives a best case, a likely case and a worst case.
 
 Second, a spatial model: a ConvLSTM trained on spatio-temporal data for the region, split into overlapping patches. Its inputs are the first principal component of highly correlated [HydroBASINS](https://www.hydrosheds.org/products/hydrobasins) data, elevation, inundation patterns, rainfall, and soil moisture. It predicts the probability of each pixel being flooded, then the patches are stitched together and filled in order of descending probability until the percentage predicted by the temporal model is reached.
 
@@ -129,7 +129,7 @@ In [January 2025](https://jess-rapson.com/updates/2025-01-31-january/), I fully 
 ![no-alignment]({{ '/assets/images/updates/2025/april/un-presentation.png' | absolute_url }})
 *Pleased to see the model having a direct impact on decision-making.*
 
-One last major addition before I let the model go: a [trigger mechanism](https://jess-rapson.com/updates/2025-05-31-may/) that alerts humanitarian agencies when the forecasted flood is predicted to exceed a given threshold change from that year's dry season. The model is now linked to the IFRC's [Early Action Protocol for floods in South Sudan](https://reliefweb.int/report/south-sudan/south-sudan-floods-early-action-protocol-operation-no-mdrss017): a pre-agreed plan for which actions to take when a forecast crosses a threshold.
+One last major addition before I let the model go: a [trigger mechanism](https://jess-rapson.com/updates/2025-05-31-may/) that alerts humanitarian agencies when the forecasted flood is predicted to exceed a given threshold change from that year's dry season. The model is now linked to the IFRC's [Early Action Protocol for floods in South Sudan](https://reliefweb.int/report/south-sudan/south-sudan-floods-early-action-protocol-operation-no-mdrss017): a pre-agreed plan for which actions to take when a forecast crosses a threshold. In practice, this means [humanitarian funding](https://go-api.ifrc.org/api/downloadfile/93644/MDRSS017sEAP) is released to the South Sudan Red Cross when the predicted flood extent crosses a threshold of severity relative to the current year's dry season baseline.
 
 ![no-alignment]({{ '/assets/images/updates/2025/may/rc3-3.png' | absolute_url }})
 *The trigger mechanism, which alerts humanitarian agencies when the forecast flood exceeds a set change from the dry season.*
@@ -147,6 +147,13 @@ Along the way, I presented the work at the Red Cross "Long Night of Research" (a
 ![no-alignment]({{ '/assets/images/updates/2026/january/jessica-rapson-icpac-nairobi.jpg' | absolute_url }})
 *Presenting INFLOW-AI to engineers at ICPAC in Nairobi.*
 
+In [July 2026](https://jess-rapson.com/updates/2026-07-31-july/), I was invited to present at the [International Telecommunication Union](https://en.wikipedia.org/wiki/International_Telecommunication_Union)'s AI for Good Global Summit in Geneva, on a panel about AI for early warnings. INFLOW-AI was one of the few models being showcased that was actually deployed in the field.
+
+![no-alignment]({{ '/assets/images/updates/2026/july/panel.png' | absolute_url }})
+*My panel at the AI for Good Global Summit.*
+
+The model itself has also kept changing. The deployed flood extent forecasting model is now non-[autoregressive](https://en.wikipedia.org/wiki/Autoregressive_model): it no longer uses past flood extent itself to predict future extent, since it was overfitting on that variable instead of learning from the physical drivers of flooding. It also no longer uses [principal component analysis (PCA)](https://en.wikipedia.org/wiki/Principal_component_analysis), and it constantly retrains and re-evaluates its performance as new data comes in, so the model weights always stay up to date with the newest data.
+
 The problem of out-of-sample extreme values also became the starting point for my [DPhil research](https://jess-rapson.com/updates/2025-10-31-october/), which looks at improving how high-variance machine learning models predict extremes more generally (for floods, cyclones, wildfires, etc.).
 
 # Lessons
@@ -156,3 +163,5 @@ The first lesson is about what happens after deployment. I truly started to unde
 The second is how difficult it is to connect analysis with impact. The same model produces outputs for very different people: total flood extent for high-level funding decisions and advocacy, and granular maps for MSF teams on the ground. The maps only became useful by iterating on them directly with MSF, not by me guessing what they needed from the outside.
 
 The third, and the one I've carried forward most, is that a forecast only changes anything when it is tied to an action. The Early Action Protocol linked to this model sets out in advance what the IFRC will do when the forecast crosses a threshold, so the prediction doesn't just end up as a line in a report to a minister who calls a meeting to understand what it says. That idea is now the basis of the [Model-Action Protocols](https://jess-rapson.com/updates/2026-06-30-june/) I use for every [Algorithmic Governance Foundation](https://algorithmicgovernance.org/) project: documents agreed with the partner organisation that explicitly link model outputs to approved actions, and that name a specific person to manage the model after handover. Linking models to actions is, I think, by far the biggest implementation gap in algorithmic governance.
+
+That gap was evident at the [Geneva summit](https://jess-rapson.com/updates/2026-07-31-july/) too. Much of the work that went into making INFLOW-AI operational had relatively little to do with AI itself, and more to do with working out how the model could fit into existing humanitarian funding arrangements. We can get increasingly good at predicting a disaster without getting any better at responding to it.
