@@ -1,5 +1,6 @@
 ---
 title: "Deploying an AI Policy Assistant to Manage Uzbekistan's State-Owned Enterprises"
+description: "An AI policy assistant that helps Uzbekistan's Ministry of Economy and Finance track and manage its 1,917 state-owned enterprises."
 image: 
   path: /assets/images/projects/soe-policy-assistant.jpg
   thumbnail: /assets/images/projects/soe-policy-assistant.jpg

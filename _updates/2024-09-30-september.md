@@ -1,5 +1,6 @@
 ---
 title: "2024 September"
+description: "September 2024: testing the INFLOW project's spatial flood prediction model against baselines as flooding peaks in South Sudan, plus a weekend in Nice."
 last_modified_at: 2025-02-02
 ---
 
@@ -22,11 +23,11 @@ The spatial model task is particularly challenging since unlike the temporal mod
 
 A quick weekend trip to Nice, France for a change of pace during this high-stress month for the Nile project (I've been working long days and sometimes nights to prep predictions for flood task force meetings). Then back to work!
 
-![no-alignment]({{ '/assets/images/updates/2024/september/nice.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/september/nice.jpg' | absolute_url }})
 *Nice.*
 
-![no-alignment]({{ '/assets/images/updates/2024/september/church.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/september/church.jpg' | absolute_url }})
 *Pro tip: Eglise Saint-Jacques-le-Majeur has a secret bar in the back, accessed through a secret entrance.*
 
-![no-alignment]({{ '/assets/images/updates/2024/september/room.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/september/room.jpg' | absolute_url }})
 *Finally settled and finished decorating our new room.*

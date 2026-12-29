@@ -1,5 +1,6 @@
 ---
 title: "Simulating Climate Policy Impacts by Building a Database of Emissions Research"
+description: "A database of research on climate policy and emissions, with an R Shiny simulator of the changes needed to reach Paris Agreement targets."
 image: 
   path: /assets/images/projects/simulating-emission-impacts.jpg
   thumbnail: /assets/images/projects/simulating-emission-impacts.jpg

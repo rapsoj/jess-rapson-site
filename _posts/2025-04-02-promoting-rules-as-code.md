@@ -1,5 +1,6 @@
 ---
 title: "Promoting Rules as Code"
+description: "A Think7 policy brief urging G7 countries to adopt Rules as Code (RaC), later presented at the French Ministry of Foreign Affairs in Paris."
 image: 
   path: /assets/images/projects/promoting-rules-as-code.jpg
   thumbnail: /assets/images/projects/promoting-rules-as-code.jpg
@@ -61,7 +62,7 @@ Is this a very important recommendation? No. But it does have the potential to s
 
 The paper's recommendations were made at the Think7 summit and included in the Think7 Communiqué. In June 2025 I went to the [G7 Summit in Kananaskis](https://jess-rapson.com/updates/2025-06-30-june/) to promote it, since as lead author of two Think7 papers, each with multiple expert co-authors, it was my only chance to push the work where it was intended to have the most influence. Trump's theatrics stole the show, but I managed to eke out two interviews on my policy papers, one with ADR and one with Politico.
 
-<img src="{{ '/assets/images/updates/2025/june/jessica-rapson-g7-kananaskis-media-interviews.JPEG' | absolute_url }}" alt="Jessica Rapson giving media interviews about her policy research at the 2025 G7 Summit in Kananaskis" loading="lazy" decoding="async">
+<img src="{{ '/assets/images/updates/2025/june/jessica-rapson-g7-kananaskis-media-interviews.JPEG' | absolute_url }}" alt="Jessica Rapson standing beside the G7 2025 Kananaskis sign at the G7 Summit in Alberta, Canada" loading="lazy" decoding="async">
 *Interviews at Kananaskis, squeezed in around the Trump news cycle.*
 
 The more interesting impact came from outside the Summit. The paper attracted the attention of the international Rules as Code community (something I previously was not even aware existed). [Matti Schneider](https://fr.linkedin.com/in/mattisg/en), one of my co-authors and one of the leading people behind [OpenFisca](https://openfisca.org/en/), the Rules as Code engine used by the French Government, invited me out of the blue to the [Rules as Code Europe Conference in Paris](https://jess-rapson.com/updates/2025-03-31-march/), and to present at the OpenFisca launch at the French Ministry of Foreign Affairs.
@@ -73,7 +74,7 @@ The conference was basically what you get when you put a bunch of programmers, l
 
 In November 2025 I went to "PolicyEngine 2.0 and the future of public policy analysis", an event hosted by [PolicyEngine](https://www.policyengine.org/uk), who I'd encountered a few times through this work. They digitise and combine socio-economic data to produce [microsimulations](https://en.wikipedia.org/wiki/Microsimulation) of the impact of any proposed policy, which is exactly the kind of tool Rules as Code makes possible.
 
-![no-alignment]({{ '/assets/images/updates/2025/november/policy-engine.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/november/policy-engine.jpg' | absolute_url }})
 *An interesting project and a similarly minded crowd.*
 
 Then, [in February 2026](https://jess-rapson.com/updates/2026-02-28-february/), the German Federal Ministry for Digital Transformation and Government Modernisation (BMDS) reached out looking for input on implementing Rules as Code in Germany (or Law as Code, as they call it), and I wrote them a report. By then the paper had got some traction, including [this article](https://salsa.digital/insights/g7-rules-code-policy-brief), which refers to me as one of the "heaviest hitters in the Rules as Code space" (which I find amusing).

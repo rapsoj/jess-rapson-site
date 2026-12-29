@@ -1,5 +1,6 @@
 ---
 title: "Generating Machine Learning-Based Streamflow Forecasts for the Western U.S."
+description: "Explainable machine learning forecasts of seasonal streamflow in the Western United States, for the US Bureau of Reclamation with DrivenData."
 image: 
   path: /assets/images/projects/usgs-streamflow.jpg
   thumbnail: /assets/images/projects/usgs-streamflow.jpg

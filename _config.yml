@@ -16,12 +16,14 @@
 lang: en-UK
 title: Jess Rapson
 email: jessicakristenr@gmail.com
-description: "Algorithmic Governance"
+tagline: "Algorithmic Governance" # shown after the site title in the homepage <title>
+description: "Jess Rapson (Jessica Rapson) is a machine learning and public policy researcher, DPhil student in statistics at Oxford, and Director of the Algorithmic Governance Foundation."
 baseurl: ""  # the subpath of your site, e.g. /blog
 url: "https://jess-rapson.com"
 author:
   name: Jess Rapson
-  picture: /assets/images/headshot.png
+  url: https://jess-rapson.com/
+  picture: /assets/images/headshot.jpg
 github_username: rapsoj
 logo: /assets/icons/mu.png
 search: true

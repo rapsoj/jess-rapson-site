@@ -1,5 +1,6 @@
 ---
 title: "Predicting Typhoon Damage to Improve Disaster Response in the Philippines"
+description: "A cost-sensitive machine learning model of typhoon damage in the Philippines, designed to improve impact-based forecasting for the Red Cross (IFRC)."
 image: 
   path: /assets/images/projects/red-cross-hurricane.jpg
   thumbnail: /assets/images/projects/red-cross-hurricane.jpg

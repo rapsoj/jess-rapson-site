@@ -1,5 +1,6 @@
 ---
 title: "Building a Neural Network to Address Canada's Housing Crisis"
+description: "HousingNet, a transformer neural network for Infrastructure Canada that simulates how policy decisions could affect Canadian housing prices."
 image: 
   path: /assets/images/projects/infc-housing.jpg
   thumbnail: /assets/images/projects/infc-housing.jpg

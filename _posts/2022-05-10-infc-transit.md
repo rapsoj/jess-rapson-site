@@ -1,5 +1,6 @@
 ---
 title: "Forecasting the Post-Pandemic Transit Recovery to Inform Relief Funding"
+description: "A machine learning forecast of post-pandemic public transit ridership for Infrastructure Canada, which supported $14.9 billion in federal transit funding."
 image: 
   path: /assets/images/projects/infc-transit.jpg
   thumbnail: /assets/images/projects/infc-transit.jpg

@@ -1,5 +1,6 @@
 ---
 title: "Tracking Conflict Displacement with CNNs"
+description: "A convolutional neural network (CNN) that counts refugee tents in Gaza from satellite images, for Forensic Architecture and UN OCHA."
 image: 
   path: /assets/images/projects/tracking-conflict-displacement.jpg
   thumbnail: /assets/images/projects/tracking-conflict-displacement.jpg
@@ -89,7 +90,7 @@ As mentioned, this process is incredibly labour intensive, especially when appli
 
 As a result, Forensic Architecture's set of annotations is missing quite a bit of data and cannot be considered complete. Without a fully annotated map, the full scale of displacement cannot be quantified with a reasonable degree of confidence.
 
-![no-alignment]({{ '/assets/images/updates/2025/june/tents.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/june/tents.jpg' | absolute_url }})
 *Example of missing data from the Forensic Architecture annotations. The tents are in white. Clearly the annotator for this region did not label every tent in the region they were looking at (understandable, since this is very time intensive).*
 
 A machine learning model that can do this detection automatically would make quantifying the full scale of displacement possible, so that's what we set out to do.
@@ -113,7 +114,7 @@ The data quality set us back quite a bit, and ultimately we had to go back to th
 
 This process took over a month and 40 volunteers, but the result was a much better (and actually usable) dataset.
 
-![no-alignment]({{ '/assets/images/updates/2025/november/mapping.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/november/mapping.jpg' | absolute_url }})
 *Volunteers hard at work doing annotations for this project.*
 
 With this new data on hand, we were able to build a proper model (which we called TentNetFA). Specifically, we ended up going with a relatively simple CNN. This is not necessarily the best approach, since more computationally complex models like U-Nets (which are a specialised kind of CNN that uses an encoder-decoder structure and skip connections to preserve spatial detail), are much better at object detection-type tasks. However, the downside is they are much slower to train and much more computationally expensive. On a budget for both time and compute, basic CNNs (i.e. with no encoder-decoder or skip connections) were the winner.

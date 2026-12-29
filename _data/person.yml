@@ -1,0 +1,69 @@
+# Facts about Jess for search engines. Used by _includes/person-jsonld.html,
+# which turns them into schema.org structured data on every page. Not visible
+# on the site. Only add facts that the site already states, profiles that are
+# definitely Jess's, and photos that show her.
+name: Jess Rapson
+alternate_name: Jessica Rapson
+description: "Machine learning researcher working on AI and automations for governments and public policy. DPhil student in statistics at the University of Oxford and Director of the Algorithmic Governance Foundation."
+job_title:
+  - Machine learning researcher
+  - Director, Algorithmic Governance Foundation
+
+# Jess's own profiles.
+same_as:
+  - https://www.linkedin.com/in/j-rapson/
+  - "https://scholar.google.com/citations?user=kvRAuFMAAAAJ&hl=en"
+  - https://github.com/rapsoj
+
+# The organisation she directs. Its own profiles go here, not above.
+works_for:
+  name: Algorithmic Governance Foundation
+  url: https://algorithmicgovernance.org/
+  same_as:
+    - https://github.com/algorithmicgovernance
+
+affiliation:
+  name: University of Oxford
+  url: https://www.ox.ac.uk/
+
+alumni_of:
+  - name: University of Oxford
+    url: https://www.ox.ac.uk/
+  - name: University of Toronto
+    url: https://www.utoronto.ca/
+
+knows_about:
+  - Machine learning
+  - Public policy
+  - Statistics
+  - Algorithmic governance
+  - Spatio-temporal forecasting
+  - Flood forecasting
+  - Rules as Code
+
+# Strongest professional photos, best first. Paths are case-sensitive.
+images:
+  - path: /assets/images/updates/2024/june/jessica-rapson-g7-puglia-summit.jpg
+    caption: Jessica Rapson at the 2024 G7 Summit in Puglia, Italy
+    width: 2400
+    height: 1611
+  - path: /assets/images/updates/2026/may/jessica-rapson-professional-headshot-2026.jpeg
+    caption: Jessica Rapson, professional portrait, 2026
+    width: 482
+    height: 699
+  - path: /assets/images/updates/2024/june/jessica-rapson-bbc-live-interview-g7-puglia.png
+    caption: Jess Rapson speaking live on BBC News from the 2024 G7 Summit in Italy
+    width: 1015
+    height: 568
+  - path: /assets/images/updates/2025/june/jessica-rapson-g7-kananaskis-summit-flags.JPEG
+    caption: Jessica Rapson beside the national flags at the 2025 G7 Summit in Kananaskis, Canada
+    width: 2048
+    height: 1536
+  - path: /assets/images/updates/2026/january/jessica-rapson-icpac-nairobi.jpg
+    caption: Jessica Rapson presenting the INFLOW-AI flood forecasting model at ICPAC in Nairobi
+    width: 2048
+    height: 1536
+  - path: /assets/images/updates/2025/march/jessica-rapson-rules-as-code-presentation-paris.jpg
+    caption: Jessica Rapson presenting on Rules as Code at the French Ministry for Europe and Foreign Affairs in Paris
+    width: 2400
+    height: 1109

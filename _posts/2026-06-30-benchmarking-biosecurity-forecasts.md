@@ -1,5 +1,6 @@
 ---
 title: "Benchmarking LLM-Assisted Biosecurity Forecasts"
+description: "BioScanCast, an LLM and web scraping tool that forecasts biosecurity risks, tested against about 40 experts with the Biosecurity Forecasting Group."
 image: 
   path: /assets/images/projects/benchmarking-biosecurity-forecasts.jpg
   thumbnail: /assets/images/projects/benchmarking-biosecurity-forecasts.jpg
