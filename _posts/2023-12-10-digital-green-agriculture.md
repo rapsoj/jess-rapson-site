@@ -1,5 +1,6 @@
 ---
 title: "Enhancing Crop Yield Predictions in Rural Bihar with XYieldBoost"
+description: "XYieldBoost, an ensemble of XGBoost, CatBoost and LightGBM models that predicts rice and wheat crop yields in Bihar, India, for Digital Green."
 image: 
   path: /assets/images/projects/digital-green-agriculture.jpg
   thumbnail: /assets/images/projects/digital-green-agriculture.jpg

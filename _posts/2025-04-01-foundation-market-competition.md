@@ -1,5 +1,6 @@
 ---
 title: "Increasing Competition in the Foundation Model Market"
+description: "A Think7 policy brief for the G7 on anti-competitive practices in the AI foundation model market, and what competition authorities can do about them."
 image: 
   path: /assets/images/projects/foundation-market-competition.jpg
   thumbnail: /assets/images/projects/foundation-market-competition.jpg
@@ -78,7 +79,7 @@ The paper's recommendations were made at the Think7 summit and included in the T
 
 The Summit itself was derailed when Trump left less than 24 hours after arriving to bomb Iran, diverting attention away from collective action problems. Even so, I managed to eke out two interviews on my policy papers, one with ADR and one with Politico.
 
-<img src="{{ '/assets/images/updates/2025/june/jessica-rapson-g7-kananaskis-media-interviews.JPEG' | absolute_url }}" alt="Jessica Rapson giving media interviews about her policy research at the 2025 G7 Summit in Kananaskis" loading="lazy" decoding="async">
+<img src="{{ '/assets/images/updates/2025/june/jessica-rapson-g7-kananaskis-media-interviews.JPEG' | absolute_url }}" alt="Jessica Rapson standing beside the G7 2025 Kananaskis sign at the G7 Summit in Alberta, Canada" loading="lazy" decoding="async">
 *Interviews at Kananaskis, squeezed in around the Trump news cycle.*
 
 The brief has had a longer life than the Summit. [In May 2026](https://jess-rapson.com/updates/2026-05-31-may/) [Joseph Miller](https://josephmiller.xyz/), founder of [PauseAI UK](https://pauseai.uk/), invited me to give a talk on my work on AI for Good and on the brief. Though my work on [algorithmic governance](https://algorithmicgovernance.org/) would seem to preclude supporting a pause on AI development, I do think PauseAI is doing a good job of drawing public attention to the harms caused by powerful AI companies. So the talk focused on the downstream consequences of market concentration around major AI models, and on how governments can use existing legislation to reduce monopolistic behaviour.

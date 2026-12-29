@@ -1,5 +1,6 @@
 ---
 title: "Automating Typhoon Detection with StormSpyder"
+description: "StormSpyder, a web scraper that turns ECMWF tropical storm forecasts into daily alerts for the UK Foreign, Commonwealth and Development Office (FCDO)."
 image: 
   path: /assets/images/projects/automating-typhoon-detection.jpg
   thumbnail: /assets/images/projects/automating-typhoon-detection.jpg

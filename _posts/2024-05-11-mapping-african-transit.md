@@ -1,5 +1,6 @@
 ---
 title: "Mapping Public Transit Systems in African Cities"
+description: "Mapping public transport in African cities for DigitalTransport4Africa, including a GTFS map of the Madaraka Express and transit analysis in Kampala."
 image: 
   path: /assets/images/projects/mapping-african-transit.jpg
   thumbnail: /assets/images/projects/mapping-african-transit.jpg

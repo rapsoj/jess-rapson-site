@@ -1,5 +1,6 @@
 ---
 title: "2025 September"
+description: "September 2025: the Algorithmic Governance Foundation becomes a community interest company, summer AI projects wrap up, and a DPhil at Oxford begins."
 last_modified_at: 2025-10-05
 ---
 
@@ -73,14 +74,14 @@ I'm at the point for the AGF where the projects are impactful, the clients are i
 
 Outside of work, I'm prepping to start my DPhil. After a bit of an uphill battle, I've managed to secure partial funding for the first year of my DPhil, but still to find something  to cover living costs.
 
-![no-alignment]({{ '/assets/images/updates/2025/september/bod-card.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/september/bod-card.jpg' | absolute_url }})
 *I'm back.*
 
 # Life
 
 In non-work events: I made some pink jam from invasive [Himalayan Balsam](https://en.wikipedia.org/wiki/Impatiens_glandulifera) which has taken over the Thames in Oxford, caught a double rainbow from the office, went to a secret forest party, and helped clean the flat living room to be cozy for the fall.
 
-![no-alignment]({{ '/assets/images/updates/2025/september/jam.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/september/jam.jpg' | absolute_url }})
 *Himalayan Balsam petles, before becoming jam.*
 
 <div class="responsive-video">
@@ -96,7 +97,7 @@ In non-work events: I made some pink jam from invasive [Himalayan Balsam](https:
 </div>
 *Secret forest party.*
 
-![no-alignment]({{ '/assets/images/updates/2025/september/living-room.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/september/living-room.jpg' | absolute_url }})
 *It's at least clean until Alec comes home.*
 
 ![no-alignment]({{ '/assets/images/updates/2025/september/road.jpeg' | absolute_url }})

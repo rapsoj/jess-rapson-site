@@ -1,5 +1,6 @@
 ---
 title: "Improving Flood Prediction Along the White Nile with Neural Networks"
+description: "INFLOW-AI, a transformer and ConvLSTM model that forecasts extreme White Nile flooding in South Sudan, informing UNHCR, MSF and Red Cross decisions."
 image: 
   path: /assets/images/projects/inflow-white-nile.jpg
   thumbnail: /assets/images/projects/inflow-white-nile.jpg
@@ -106,7 +107,7 @@ The spatial model was the harder of the two to evaluate. Unlike the temporal mod
 
 The real test came during the 2024 flood season itself. By [November 2024](https://jess-rapson.com/updates/2024-11-30-november/), I could look back at the predictions I had made for September and October and compare them with what the satellites actually observed.
 
-![no-alignment]({{ '/assets/images/updates/2024/november/predictions.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/november/predictions.jpg' | absolute_url }})
 *Predicted flood coverage (red, with 95% confidence interval) against MODIS satellite observations (blue) for the 2024 flood season. Highly accurate, and in a record-breaking year.*
 
 On the full evaluation, the seasonally differenced transformer was the best temporal model on the test set and had the lowest squared error on the extreme values (while the same transformer without differencing was the worst by a long way). The two-stage ConvLSTM spatial model beat both the historic average and persistence baselines, most clearly on precision.
@@ -126,7 +127,7 @@ All in all, the model thoroughly beats all the available baselines, which hopefu
 
 In [January 2025](https://jess-rapson.com/updates/2025-01-31-january/), I fully deployed the model ([available on GitHub](https://github.com/rapsoj/INFLOW-AI)), to be run through [JASMIN](https://jasmin.ac.uk/about/) so that the predictions are live and accessible to the humanitarian agencies using them to make funding and deployment decisions. By [April](https://jess-rapson.com/updates/2025-04-30-april/), I attended a UNHCR presentation where the model was referenced, with no need for me to present at all, because the entire process was automated.
 
-![no-alignment]({{ '/assets/images/updates/2025/april/un-presentation.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/april/un-presentation.jpg' | absolute_url }})
 *Pleased to see the model having a direct impact on decision-making.*
 
 One last major addition before I let the model go: a [trigger mechanism](https://jess-rapson.com/updates/2025-05-31-may/) that alerts humanitarian agencies when the forecasted flood is predicted to exceed a given threshold change from that year's dry season. The model is now linked to the IFRC's [Early Action Protocol for floods in South Sudan](https://reliefweb.int/report/south-sudan/south-sudan-floods-early-action-protocol-operation-no-mdrss017): a pre-agreed plan for which actions to take when a forecast crosses a threshold. In practice, this means [humanitarian funding](https://go-api.ifrc.org/api/downloadfile/93644/MDRSS017sEAP) is released to the South Sudan Red Cross when the predicted flood extent crosses a threshold of severity relative to the current year's dry season baseline.
@@ -144,12 +145,12 @@ In [July 2025](https://jess-rapson.com/updates/2025-07-31-july/), I put the fina
 
 Along the way, I presented the work at the Red Cross "Long Night of Research" (a 24-hour presentation marathon, where my 7.00 AM slot suited neither American nor European audiences, though one Red Cross employee emailed afterwards to say thanks), went back to Reading to present it to one of the project funders, and wrote up the methodology paper for *[Geoscientific Model Development](https://www.geoscientific-model-development.net/)*. In [January 2026](https://jess-rapson.com/updates/2026-01-31-january/), I presented it at the INFLOW workshop in Nairobi (twice), then for two straight hours (!!) to engineers at [ICPAC](https://www.icpac.net/) (the IGAD Climate Prediction & Applications Centre).
 
-![no-alignment]({{ '/assets/images/updates/2026/january/jessica-rapson-icpac-nairobi.jpg' | absolute_url }})
+<img src="{{ '/assets/images/updates/2026/january/jessica-rapson-icpac-nairobi.jpg' | absolute_url }}" alt="Jessica Rapson presenting the INFLOW-AI flood forecasting model to engineers at ICPAC in Nairobi" loading="lazy" decoding="async">
 *Presenting INFLOW-AI to engineers at ICPAC in Nairobi.*
 
 In [July 2026](https://jess-rapson.com/updates/2026-07-31-july/), I was invited to present at the [International Telecommunication Union](https://en.wikipedia.org/wiki/International_Telecommunication_Union)'s AI for Good Global Summit in Geneva, on a panel about AI for early warnings. INFLOW-AI was one of the few models being showcased that was actually deployed in the field.
 
-![no-alignment]({{ '/assets/images/updates/2026/july/panel.png' | absolute_url }})
+<img src="{{ '/assets/images/updates/2026/july/jessica-rapson-ai-for-good-global-summit-panel-geneva.png' | absolute_url }}" alt="Jessica Rapson on a panel about AI for disaster resilience at the ITU AI for Good Global Summit in Geneva" loading="lazy" decoding="async">
 *My panel at the AI for Good Global Summit.*
 
 The model itself has also kept changing. The deployed flood extent forecasting model is now non-[autoregressive](https://en.wikipedia.org/wiki/Autoregressive_model): it no longer uses past flood extent itself to predict future extent, since it was overfitting on that variable instead of learning from the physical drivers of flooding. It also no longer uses [principal component analysis (PCA)](https://en.wikipedia.org/wiki/Principal_component_analysis), and it constantly retrains and re-evaluates its performance as new data comes in, so the model weights always stay up to date with the newest data.

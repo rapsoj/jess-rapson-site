@@ -1,5 +1,6 @@
 ---
 title: "Simulating UBI Policy Impacts by Digitising Tax Policies"
+description: "Digitising tax and benefit policies for G20 countries to simulate universal basic income (UBI) and other reforms in an R Shiny app, for PolicyEngine."
 image: 
   path: /assets/images/projects/simulating-tax-policies.jpg
   thumbnail: /assets/images/projects/simulating-tax-policies.jpg

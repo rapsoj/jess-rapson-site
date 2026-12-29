@@ -1,5 +1,6 @@
 ---
 title: "Monitoring Antimicrobial Resistance Using Large Language Models"
+description: "LexiMine, a tool that uses web scraping and large language models (LLMs) to track antimicrobial resistance (AMR) in Indian local news."
 image: 
   path: /assets/images/projects/monitoring-amr-llm.jpg
   thumbnail: /assets/images/projects/monitoring-amr-llm.jpg

@@ -14,3 +14,10 @@ Gemfile.lock
 node_modules
 npm-debug.log*
 __pycache__/
+
+# Kept locally, not published
+/STATE.md
+/TODO/
+/contact.md
+/learning.md
+/life.md

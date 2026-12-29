@@ -1,5 +1,6 @@
 ---
 title: "Tracking ASEAN Vaccine Approval Policies"
+description: "Using LexiMine, an LLM-based web scraping tool, to compare vaccine approval policies across ASEAN countries and find gaps in regulation."
 image: 
   path: /assets/images/projects/tracking-asean-vaccine-approval.jpg
   thumbnail: /assets/images/projects/tracking-asean-vaccine-approval.jpg
