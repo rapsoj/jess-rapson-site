@@ -90,6 +90,8 @@ jobs:
 
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/.github/algolia/search.gemfile
+      # Old Bundler picks the wrong prebuilt ffi gem on Linux, so build from source
+      BUNDLE_FORCE_RUBY_PLATFORM: "true"
 
     steps:
       - uses: actions/checkout@v4
