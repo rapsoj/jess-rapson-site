@@ -1,7 +1,7 @@
 {%- comment -%}
   One schema.org Person for Jess, with the same @id on every page, so search
   engines connect the site, her profiles and her photos to one person.
-  The homepage wraps it in a ProfilePage. The facts are in _data/person.yml.
+  The homepage and About page wrap it in a ProfilePage. The facts are in _data/person.yml.
 {%- endcomment -%}
 {%- assign person = site.data.person -%}
 {%- assign person_url = '/' | absolute_url -%}
@@ -52,12 +52,13 @@
 }
 {%- endcapture -%}
 <script type="application/ld+json">
-{%- if page.url == '/' -%}
+{%- if page.url == '/' or page.url == '/about/' -%}
+{%- assign profile_url = page.url | absolute_url -%}
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  "@id": {{ person_url | append: '#profilepage' | jsonify }},
-  "url": {{ person_url | jsonify }},
+  "@id": {{ profile_url | append: '#profilepage' | jsonify }},
+  "url": {{ profile_url | jsonify }},
   "mainEntity": {{ person_json }}
 }
 {%- else -%}

@@ -43,14 +43,14 @@ knows_about:
 
 # Strongest professional photos, best first. Paths are case-sensitive.
 images:
+  - path: /assets/images/jessica-rapson-professional-headshot-oxford.jpg
+    caption: Jessica Rapson, professional portrait, Oxford, 2026
+    width: 1691
+    height: 2309
   - path: /assets/images/updates/2024/june/jessica-rapson-g7-puglia-summit.jpg
     caption: Jessica Rapson at the 2024 G7 Summit in Puglia, Italy
     width: 2400
     height: 1611
-  - path: /assets/images/updates/2026/may/jessica-rapson-professional-headshot-2026.jpeg
-    caption: Jessica Rapson, professional portrait, 2026
-    width: 482
-    height: 699
   - path: /assets/images/updates/2024/june/jessica-rapson-bbc-live-interview-g7-puglia.png
     caption: Jess Rapson speaking live on BBC News from the 2024 G7 Summit in Italy
     width: 1015
