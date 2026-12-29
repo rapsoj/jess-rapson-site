@@ -15,7 +15,7 @@ Read `STATE.md` first if it isn't already in context. Watch out for iCloud place
 python3 .claude/skills/write-project/scripts/find_stubs.py
 ```
 
-- If the user named a project, use that post (match on title or slug).
+- If the user named a project, use that post (match on title or slug). If it has no post at all, use the **`new-project`** skill instead.
 - Otherwise, list the `STUB` posts and ask which one. Posts older than mid-2024 (before `_updates/` begins in May 2024) usually have no update coverage. Say so when you list them.
 - Save an untouched copy: `cp _posts/<file> <scratchpad>/<file>.orig`.
 - Check the branch is `updates` (`cat .git/HEAD`, because `git status` can hang on iCloud).

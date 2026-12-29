@@ -117,8 +117,10 @@ def main():
         if not re.search(rf"^{key}:", fm_text, re.M):
             p("ERROR" if key in ("title", "image") else "WARN", None, f"front matter has no `{key}`")
     for key in ("path", "thumbnail"):
-        im = re.search(rf"^\s+{key}:\s*(\S+)", fm_text, re.M)
-        if im:
+        im = re.search(rf"^[ \t]+{key}:[ \t]*(\S*)", fm_text, re.M)
+        if im and not im.group(1):
+            p("ERROR", None, f"banner image.{key} is blank: waiting for the user's hero image, so don't publish yet")
+        elif im:
             f = repo / im.group(1).lstrip("/")
             if not f.exists():
                 near = [c.name for c in f.parent.glob("*") if c.stem[:6].lower() == f.stem[:6].lower()] if f.parent.exists() else []
