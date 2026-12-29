@@ -78,3 +78,32 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Refresh the Algolia search index once the new pages are live.
+  # Needs the ALGOLIA_API_KEY repository secret (Algolia's Write API Key).
+  search-index:
+    needs: deploy
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/.github/algolia/search.gemfile
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      # jekyll-algolia is an old plugin, so keep it on Ruby 2.7
+      - name: Set up Ruby and install gems
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "2.7"
+          bundler-cache: true
+
+      - name: Update Algolia index
+        run: bundle exec jekyll algolia
+        env:
+          ALGOLIA_API_KEY: ${{ secrets.ALGOLIA_API_KEY }}
