@@ -5,6 +5,11 @@ Usage:
   python3 gather_sources.py _posts/<post>.md [--terms "word,phrase,..."]
                             [--drafts] [--full] [--min-score N (default 2)]
                             [--only _updates/<file>.md]
+  python3 gather_sources.py --title "Project title" [same options]
+
+With --title there is no post yet (the new-project skill): the search terms are
+the title's own words plus --terms, and --min-score defaults to 1. Run it from
+the repo root.
 
 Search terms come from the post's tags, title and Project Overview table
 (generic words are dropped), the post's own slug (so updates that link to the
@@ -84,6 +89,27 @@ def derive_terms(post_text):
     return {t for t in terms if t not in GENERIC and len(t) > 1}
 
 
+def title_terms(title):
+    """Search terms for a project that has no post yet: every distinctive word
+    of its title, singular (the patterns match an optional trailing s), plus
+    the -ies plural of words ending in y."""
+    terms = set()
+    for w in re.findall(r"[A-Za-z][A-Za-z'-]+", title):
+        if len(w) <= 3 and not w.isupper():
+            continue
+        w = w.lower()
+        if w.endswith("ies"):
+            w = w[:-3] + "y"
+        elif w.endswith("s") and not w.endswith("ss") and len(w) > 4:
+            w = w[:-1]
+        if w in GENERIC or w + "s" in GENERIC:
+            continue
+        terms.add(w)
+        if w.endswith("y"):
+            terms.add(w[:-1] + "ies")
+    return terms
+
+
 def post_slug(post):
     """The slug part of the post's URL (filename minus the date), which an
     update linking to the post will contain."""
@@ -128,7 +154,12 @@ def main():
         if k in args:
             opts[k] = True
             args.remove(k)
-    extra, min_score, only = [], 2, None
+    extra, min_score, only, title = [], 2, None, None
+    if "--title" in args:
+        i = args.index("--title")
+        title = args[i + 1]
+        min_score = 1
+        del args[i:i + 2]
     if "--only" in args:
         i = args.index("--only")
         only = Path(args[i + 1]).resolve()
@@ -141,9 +172,15 @@ def main():
         i = args.index("--min-score")
         min_score = int(args[i + 1])
         del args[i:i + 2]
-    post = Path(args[0]).resolve()
-    repo = post.parent.parent
-    terms = derive_terms(post.read_text(encoding="utf-8")) | set(extra) | {post_slug(post)}
+    if title:
+        repo = Path(".").resolve()
+        if not (repo / "_updates").is_dir():
+            sys.exit("--title: run this from the repo root")
+        terms = title_terms(title) | set(extra)
+    else:
+        post = Path(args[0]).resolve()
+        repo = post.parent.parent
+        terms = derive_terms(post.read_text(encoding="utf-8")) | set(extra) | {post_slug(post)}
     print("Search terms:", ", ".join(sorted(terms)))
     print("(Re-run with --terms to add project nicknames, people, places or acronyms the updates use.)\n")
 

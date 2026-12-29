@@ -268,6 +268,7 @@ main section { margin-left: auto; margin-right: auto; max-width: 100%; }
 @media (min-width: 48em) { .layout--about .entry-content { -ms-flex: 1; flex: 1; } }
 .layout--about .entry-sidebar { order: -1; -ms-flex-order: -1; }
 @media (min-width: 48em) { .layout--about .entry-sidebar { order: initial; -ms-flex-order: initial; } }
+@media (min-width: 48em) { .layout--about .entry-sidebar { -ms-flex: 0 0 38%; flex: 0 0 38%; } }
 .layout--about .entry-sidebar .author-picture { margin: 0 0 2rem; border-radius: 0.5em; }
 @media (min-width: 48em) { .layout--about .entry-sidebar .author-picture { margin: 0 0 0 2rem; } }
 

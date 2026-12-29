@@ -45,6 +45,8 @@ google_fonts:
 # pages that have a `title`. Add raw page paths in the order you'd like.
 
 navigation_pages:
+  - title: About
+    path: about.md
   - path: projects.md
   - path: updates.md
   - title: Life
