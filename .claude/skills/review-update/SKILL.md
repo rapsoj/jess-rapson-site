@@ -45,11 +45,11 @@ The script only reports; it never edits. It checks the filename and front matter
 - If a referenced image doesn't exist and there's no obvious match, **ask**. Don't delete the line or guess.
 - An **empty caption** (`**`): write a short caption only if the surrounding text makes the picture obvious, in the same dry, wry voice as the other captions. Otherwise ask the user for one, or offer to remove the line. Don't invent facts about what's in a photo you can't see. (You can view the image with Read to help, if it isn't a dataless placeholder.)
 - **Unused images** in the folder: list them for the user. Don't delete them.
-- **Large images**: shrink them automatically, without asking, before running the final checks:
+- **Large and HDR images**: fix them automatically, without asking, before running the final checks:
   ```bash
   .claude/skills/review-update/scripts/shrink_images.sh assets/images/updates/<year>/<month> <scratchpad>/<month>-originals
   ```
-  It resizes only images over 2400 px on the longest side, in place, keeping each name and format, and saves the full-size originals to the backup folder first. Fix any `ERROR` or `SKIP` line. In step 5, report the folder size before and after. GitHub rejects files over 100 MB, so nothing that big can be left.
+  It resizes images over 2400 px on the longest side and converts HDR photos to sRGB (HDR ones look grey and dim on many desktop screens), in place, keeping each name and format. It saves the full-size originals to the backup folder first. Fix any `ERROR` or `SKIP` line. In step 5, report the folder size before and after. GitHub rejects files over 100 MB, so nothing that big can be left.
 
 ### Formatting and syntax
 - The first body line is an italic quote with curly quotes: `*“...”*`.
@@ -104,7 +104,7 @@ Write for a curious reader who isn't in Jess's field. Every technical term, acro
 
 - Rerun `check_update.py` and confirm there are no ERRORs.
 - Show the user:
-  1. A short summary of the structural fixes: move/rename, front matter, image paths, captions, syntax, images shrunk.
+  1. A short summary of the structural fixes: move/rename, front matter, image paths, captions, syntax, images shrunk or converted from HDR.
   2. The prose edits, as a readable diff against the saved original (`diff -u <scratchpad>/<file>.orig _updates/<file>.md`, or a before → after list for the wording changes). Don't dump the whole file.
   3. The technical terms you linked or glossed (term → link or gloss).
   4. Open questions: unclear notes, terms you couldn't explain confidently, likely factual slips, missing captions, missing images, unused images.
