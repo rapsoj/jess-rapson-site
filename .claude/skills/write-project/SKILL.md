@@ -125,7 +125,7 @@ git push origin updates
 
 - Stage this post, its own images, and any changes to this skill. Don't stage `_drafts/`, unpublished draft images, or other unrelated changes unless the user asks.
 - If the push is rejected because the remote is ahead, run `git pull --rebase origin updates` and push again. If there's a conflict, stop and tell the user.
-- Optionally confirm the deploy with `gh run list --workflow auto-merge.yml --limit 1` if `gh` is available. The Action takes a minute or two.
+- Optionally confirm the deploy with `gh run list -R rapsoj/jess-rapson-site --workflow auto-merge.yml --limit 1` if `gh` is available. The Action takes a minute or two.
 
 ## 7. Report
 

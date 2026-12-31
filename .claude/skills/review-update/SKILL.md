@@ -1,6 +1,6 @@
 ---
 name: review-update
-description: Review a monthly update draft in _drafts/ and publish it. Moves it into _updates/, fixes image paths, formatting and Markdown/Liquid syntax, copy-edits spelling (British English), grammar and flow while keeping Jess's voice, makes sure technical terms are explained or linked, then commits and pushes (after approval) so the live site updates. Afterwards it checks which existing project posts the update discusses and runs update-project on each, using only that update. Use when the user asks to review, proofread, finish, publish or post an update or draft, or names a month's update.
+description: Review a monthly update draft in _drafts/ and publish it. Moves it into _updates/, fixes image paths, formatting and Markdown/Liquid syntax, copy-edits spelling (British English), grammar and flow while keeping Jess's voice, makes sure technical terms are explained or linked, then checks which existing project posts the update discusses and runs update-project on each, using only that update. Finally it commits and pushes the update and the project posts together, automatically, so the live site updates. It stops only to ask about open questions. Use when the user asks to review, proofread, finish, publish or post an update or draft, or names a month's update.
 ---
 
 # Review and publish a monthly update
@@ -45,7 +45,11 @@ The script only reports; it never edits. It checks the filename and front matter
 - If a referenced image doesn't exist and there's no obvious match, **ask**. Don't delete the line or guess.
 - An **empty caption** (`**`): write a short caption only if the surrounding text makes the picture obvious, in the same dry, wry voice as the other captions. Otherwise ask the user for one, or offer to remove the line. Don't invent facts about what's in a photo you can't see. (You can view the image with Read to help, if it isn't a dataless placeholder.)
 - **Unused images** in the folder: list them for the user. Don't delete them.
-- **Large images**: GitHub rejects files over 100 MB and warns over 50 MB, and big files load slowly. Over 100 MB has to be fixed before pushing. For anything over ~20 MB, offer to shrink it. Ask first, because this overwrites the original: `sips -Z 2400 <file>` keeps the same name and format.
+- **Large images**: shrink them automatically, without asking, before running the final checks:
+  ```bash
+  .claude/skills/review-update/scripts/shrink_images.sh assets/images/updates/<year>/<month> <scratchpad>/<month>-originals
+  ```
+  It resizes only images over 2400 px on the longest side, in place, keeping each name and format, and saves the full-size originals to the backup folder first. Fix any `ERROR` or `SKIP` line. In step 5, report the folder size before and after. GitHub rejects files over 100 MB, so nothing that big can be left.
 
 ### Formatting and syntax
 - The first body line is an italic quote with curly quotes: `*“...”*`.
@@ -96,41 +100,45 @@ Write for a curious reader who isn't in Jess's field. Every technical term, acro
 - If you don't know what a term means in Jess's context (an internal project name, an in-joke), **ask** rather than guessing.
 - In step 5, list the terms you linked or glossed (term → link or gloss), so the user can veto any.
 
-## 5. Show the changes and get confirmation
+## 5. Show the changes and settle open questions
 
 - Rerun `check_update.py` and confirm there are no ERRORs.
 - Show the user:
-  1. A short summary of the structural fixes: move/rename, front matter, image paths, captions, syntax.
+  1. A short summary of the structural fixes: move/rename, front matter, image paths, captions, syntax, images shrunk.
   2. The prose edits, as a readable diff against the saved original (`diff -u <scratchpad>/<file>.orig _updates/<file>.md`, or a before → after list for the wording changes). Don't dump the whole file.
   3. The technical terms you linked or glossed (term → link or gloss).
-  4. Open questions: unclear notes, terms you couldn't explain confidently, missing captions, missing images, large files, unused images.
-- Wait until the open questions are answered and the user confirms the post is ready. Then apply any follow-up changes and run the check again.
+  4. Open questions: unclear notes, terms you couldn't explain confidently, likely factual slips, missing captions, missing images, unused images.
+- **If there are open questions, stop and wait for the answers.** Then apply them and run the check again.
+- **Don't ask for approval to publish.** With no open questions, or once they're answered, go straight on to steps 6 and 7.
 
-## 6. Commit and push (publishes to the live site)
+## 6. Bring the projects it mentions up to date (every run, before pushing)
 
-Pushing to `updates` publishes the site: `.github/workflows/auto-merge.yml` merges `updates` into `master` (the live branch) and deploys to GitHub Pages. **Never push straight to `master`**, because that would make the branches diverge.
-
-- Only push after the user has explicitly confirmed in step 5 that the post is ready.
-- Stage only this update and its images:
-  ```bash
-  git add _updates/<file>.md assets/images/updates/<year>/<month>/
-  git commit -m "Add <Month YYYY> update"
-  git push origin updates
-  ```
-  Don't stage `_drafts/`, `STATE.md`, `.claude/` or other unrelated changes.
-- If the push is rejected because the remote is ahead, `git pull --rebase origin updates` and push again. If there's a conflict, stop and tell the user.
-- Report the commit hash and the live URL: `https://jess-rapson.com/updates/<file-without-.md>/`. Note that the Action takes a minute or two to deploy, and the user can check its progress in the repo's Actions tab (`gh run list --workflow auto-merge.yml --limit 1` if `gh` is set up).
-- Afterwards, update the "Current state" line in `STATE.md` (newest published update, any remaining drafts). Don't commit it.
-
-## 7. Bring the projects it mentions up to date
-
-Once the update is pushed, check whether it mentions or discusses any project that already has a post in `_posts/`, and fold what it says into those posts. Do this automatically, without asking first.
+Never skip this step. Check whether the finished update mentions or discusses any project that already has a post in `_posts/`, and fold what it says into those posts, without asking first.
 
 1. List the candidate posts:
    ```bash
    python3 .claude/skills/write-project/scripts/projects_in_update.py _updates/<file>.md
    ```
    The matching is crude (generic words like *research* or *Canada* cause false hits), so **read the update yourself** and decide which projects it actually discusses. Look for nicknames, partners and follow-on work the terms miss too (e.g. *NileNet* or *MAPs* for INFLOW, *BioScanCast*). A passing mention counts if it says something new about the project (an outcome, a talk, a paper, a deployment, a setback). A word that merely matches doesn't.
-2. For each project it really discusses, run the **`update-project`** skill on that post in **single-update mode** (see that skill's "Single-update mode" section), with this update as the only source. Run them one after another; each run commits and pushes on its own.
-   - If the post is still a stub (`find_stubs.py` says `STUB`), run **`write-project`** on it instead (stubs are written up from all the updates, not just this one). Don't skip it.
-3. In the final report, list the projects you updated (with their commit hashes), the ones you considered and rejected as false matches, and any stubs written up. If nothing matched, say so.
+2. For each project it really discusses, run the **`update-project`** skill on that post in **single-update mode** (see that skill's "Single-update mode" section), with this update as the only source. Run them one after another. **Edit and check only: don't commit or push yet**, because step 7 publishes everything together.
+   - If the post is still a stub (`find_stubs.py` says `STUB`), run **`write-project`** on it instead, also without committing (stubs are written up from all the updates, not just this one). Don't skip it.
+3. Every edited post must pass `check_post.py` with no ERRORs. If one can't be fixed, leave that post out of the push and report it.
+
+## 7. Commit and push (publishes to the live site)
+
+Pushing to `updates` publishes the site: `.github/workflows/auto-merge.yml` merges `updates` into `master` (the live branch) and deploys to GitHub Pages. **Never push straight to `master`**, because that would make the branches diverge.
+
+- Push automatically once step 5's open questions are settled, step 6 is done and `check_update.py` shows no ERRORs. The user has asked for this, so don't wait for confirmation.
+- Commit the update with its images, then each project post separately, and push once:
+  ```bash
+  git add _updates/<file>.md assets/images/updates/<year>/<month>/
+  git commit -m "Add <Month YYYY> update"
+  git add _posts/<post>.md
+  git commit -m "Update <project> project post from <Month YYYY> update"   # once per post
+  git push origin updates
+  ```
+  If git tracked the draft, stage its removal from `_drafts/` in the first commit too. Don't stage other drafts, `STATE.md`, `.claude/` or unrelated changes.
+- If the push is rejected because the remote is ahead, `git pull --rebase origin updates` and push again. If there's a conflict, stop and tell the user.
+- Check the deploy: `gh run list -R rapsoj/jess-rapson-site --workflow auto-merge.yml --limit 1` if `gh` is set up. It takes a minute or two.
+- Update the "Current state" line in `STATE.md` (newest published update, any remaining drafts). Don't commit it.
+- Report the commit hashes and live URLs (`https://jess-rapson.com/updates/<file-without-.md>/`), the projects updated and what was added to each, the ones considered and rejected as false matches, and any stubs written up. If no projects matched, say so.
