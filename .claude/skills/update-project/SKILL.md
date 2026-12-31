@@ -1,6 +1,6 @@
 ---
 name: update-project
-description: Update an existing project post in _posts/, named by the user, with everything the monthly updates in _updates/ have said about the project since (or beyond) what the post already covers. It keeps and reworks the existing content and reuses images from the updates, restructuring the post into the same arc as write-project (problem, what was tried, what worked, results, impact, lessons and algorithmic governance). It may also refresh the Project Overview table, keeping it brief and in house style. When the run is done, it commits and pushes to the updates branch, which auto-merges into master (the live/main branch) and deploys. Use when the user asks to update, extend, add to, refresh or bring up to date a named project post or project page. Can also run in single-update mode, folding in just one named update (review-update uses this after publishing an update).
+description: Update an existing project post in _posts/, named by the user, with everything the monthly updates in _updates/ have said about the project since (or beyond) what the post already covers. It keeps and reworks the existing content and reuses images from the updates, restructuring the post into the same arc as write-project (problem, what was tried, what worked, results, impact, lessons and algorithmic governance). It may also refresh the Project Overview table, keeping it brief and in house style. When the run is done, it commits and pushes to the updates branch, which auto-merges into master (the live/main branch) and deploys. Use when the user asks to update, extend, add to, refresh or bring up to date a named project post or project page. Can also run in single-update mode, folding in just one named update (review-update uses this before publishing an update).
 ---
 
 # Update an existing project post from the monthly updates
@@ -30,6 +30,7 @@ In this mode everything below applies, with these changes:
 - **Step 4**: the existing post is the baseline. Add what this update says that's new, update anything it supersedes, and keep restructuring light: fit the new material into the existing arc rather than rewriting the post. Change an overview cell only if this update supports it.
 - **If the update adds nothing new** about the project (it only repeats what the post says, or the match was a false positive), make no edit and no commit, and say so in the report.
 - The commit message is `Update <project> project post from <Month YYYY> update`.
+- **When `review-update` calls this skill, stop after the checks: don't commit or push.** It publishes the update and the project posts together.
 
 ## 1. Find the post the user named
 
