@@ -22,7 +22,7 @@ tags:
   - llm
   - web scraping
   
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 ---
 
 We built BioScanCast, an LLM-based tool that scans the internet for public health information and forecasts biosecurity risks, and are testing it against approximately 40 human experts in a live forecasting tournament.
@@ -93,6 +93,8 @@ In [June 2026](https://jess-rapson.com/updates/2026-06-30-june/) we officially l
 *The advertisement for the forecasting round, officially the Outbreak Open.*
 
 There is a third competitor too: a "baseline" model that just uses [Perplexity](https://www.perplexity.ai/) (an AI search engine) to do live research, with none of our custom scaffolding. If BioScanCast can't beat that, all the extra engineering wasn't worth much.
+
+In [August](https://jess-rapson.com/updates/2026-08-31-august/), I worked with [Miranda Smith](https://bioforecasting.substack.com/p/announcing-our-new-co-founders) to finalise the forecast round for comparing the AI and human forecasts.
 
 The forecasts won't resolve until the end of 2026, so there are no results to share yet. The model runs automatically in the meantime, so there's nothing for us to do except wait.
 

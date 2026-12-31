@@ -22,7 +22,7 @@ tags:
   - satellite
   - remote sensing
   
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-31
 ---
 
 We built a CNN to detect and count refugee tents in the Gaza Strip to quantify the humanitarian impacts of the war and better distribute aid to displaced populations.
@@ -218,6 +218,8 @@ Where the old model undercounted quite severely, the new one overcounts slightly
 *Tent count accuracy of the old and new models. The old model undercounts severely; the new one overcounts slightly but is more accurate overall.*
 
 We also presented the technical work to Forensic Architecture, so they can learn from what was done and apply the same framework to detecting other features of interest in satellite imagery for their human rights investigations.
+
+In [August 2026](https://jess-rapson.com/updates/2026-08-31-august/), I met with Doug to plan turning the project into a submission to [*Nature Communications*](https://www.nature.com/ncomms/), with September as the target.
 
 The model is open source on [GitHub](https://github.com/algorithmicgovernance/TentNetFA).
 
