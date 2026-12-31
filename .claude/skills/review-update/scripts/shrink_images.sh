@@ -1,12 +1,14 @@
 #!/bin/bash
-# Shrink every image in a folder whose longest side is over 2400 px, in place.
-# Same name and format; smaller images are left alone (sips -Z would enlarge them).
+# Make every image in a folder web-ready, in place, keeping its name and format:
+#  - shrink it if its longest side is over 2400 px (sips -Z would enlarge smaller ones)
+#  - convert HDR (PQ/HLG profile) to sRGB, because HDR looks grey and dim on many desktops
 # Usage: shrink_images.sh <image-folder> <backup-folder>
 set -euo pipefail
 [ $# -eq 2 ] || { echo "usage: $0 <image-folder> <backup-folder>" >&2; exit 2; }
 [ -d "$1" ] || { echo "no such folder: $1" >&2; exit 2; }
 mkdir -p "$2"
-export MAX=2400 BACKUP="$2"
+export MAX=2400 BACKUP="$2" SRGB="/System/Library/ColorSync/Profiles/sRGB Profile.icc"
+[ -f "$SRGB" ] || { echo "sRGB profile not found: $SRGB" >&2; exit 2; }
 
 shrink() {
   f="$1"; name=$(basename "$f")
@@ -15,15 +17,20 @@ shrink() {
   fi
   size=$(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ && $2+0>m {m=$2+0} END {print m+0}')
   if [ "$size" -eq 0 ]; then echo "ERROR $name: can't read its dimensions"; return 1; fi
-  [ "$size" -gt "$MAX" ] || return 0
+  args=(); did=""
+  if [ "$size" -gt "$MAX" ]; then args+=(-Z "$MAX"); did="shrunk from ${size}px"; fi
+  if sips -g profile "$f" | grep -qE 'PQ|HLG|2100|Adaptive Gain'; then
+    args+=(-m "$SRGB"); did="${did:+$did, }HDR to sRGB"
+  fi
+  [ ${#args[@]} -gt 0 ] || return 0
   # Never replace an existing backup: it may be the only full-size copy.
   [ -e "$BACKUP/$name" ] || cp -p "$f" "$BACKUP/$name"
   before=$(stat -f %z "$f")
   tmp="$BACKUP/.new-$name"
-  sips -Z "$MAX" "$f" --out "$tmp" >/dev/null
-  [ -s "$tmp" ] || { echo "ERROR $name: resize failed, original kept"; return 1; }
+  sips "${args[@]}" "$f" --out "$tmp" >/dev/null
+  [ -s "$tmp" ] || { echo "ERROR $name: conversion failed, original kept"; return 1; }
   cat "$tmp" > "$f"; rm "$tmp"
-  echo "OK    $name: ${size}px, $((before/1024)) KB -> $(($(stat -f %z "$f")/1024)) KB"
+  echo "OK    $name: $did, $((before/1024)) KB -> $(($(stat -f %z "$f")/1024)) KB"
 }
 export -f shrink
 
