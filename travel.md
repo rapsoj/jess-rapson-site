@@ -78,6 +78,7 @@ sub_title: Measuring where I've gone in cities.
 | Lower Slaughter | United Kingdom | Europe |
 | Madrid | Spain | Europe |
 | Markham | Canada | North America |
+| Marseille | France | Europe |
 | Miami | United States | North America |
 | Midhurst | Canada | North America |
 | Midland | Canada | North America |
@@ -113,6 +114,7 @@ sub_title: Measuring where I've gone in cities.
 | Pompeii | Italy | Europe |
 | Pwllheli | United Kingdom | Europe |
 | Quebec City | Canada | North America |
+| Reading | United Kingdom | Europe |
 | Richmond Hill | Canada | North America |
 | Rio de Janeiro | Brazil | South America |
 | Rome | Italy | Europe |
@@ -155,5 +157,6 @@ sub_title: Measuring where I've gone in cities.
 | Wasaga Beach | Canada | North America |
 | Wengen | Switzerland | Europe |
 | Weymouth | United Kingdom | Europe |
+| Wraysbury | United Kingdom | Europe |
 | Yeovil | United Kingdom | Europe |
 {: .reading-table}
