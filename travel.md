@@ -77,6 +77,7 @@ sub_title: Measuring where I've gone in cities.
 | London | United Kingdom | Europe |
 | Lower Slaughter | United Kingdom | Europe |
 | Madrid | Spain | Europe |
+| Maidenhead | United Kingdom | Europe |
 | Markham | Canada | North America |
 | Marseille | France | Europe |
 | Miami | United States | North America |
@@ -121,6 +122,7 @@ sub_title: Measuring where I've gone in cities.
 | Rothenburg ob der Tauber | Germany | Europe |
 | Rugby | United Kingdom | Europe |
 | Salamanca | Spain | Europe |
+| Salisbury | United Kingdom | Europe |
 | Samarkand | Uzbekistan | Asia |
 | San Francisco | United States | North America |
 | Santa Cruz de Tenerife | Spain | Africa |
@@ -131,6 +133,7 @@ sub_title: Measuring where I've gone in cities.
 | Siena | Italy | Europe |
 | Sorrento | Italy | Europe |
 | Split | Croatia | Europe |
+| Stoney Cove | United Kingdom | Europe |
 | Stow-on-the-Wold | United Kingdom | Europe |
 | Strasbourg | France | Europe |
 | Stratford | Canada | North America |
