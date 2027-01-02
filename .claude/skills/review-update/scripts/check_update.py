@@ -16,7 +16,7 @@ import sys
 MONTHS = [m.lower() for m in calendar.month_name if m]
 IMG_RE = re.compile(r"!\[([^\]]*)\]\((.*?)\)\s*$")
 GOOD_IMG_RE = re.compile(
-    r"^!\[no-alignment\]\(\{\{ '(/assets/images/updates/(\d{4})/([a-z]+)/([^']+))' \| absolute_url \}\}\)$"
+    r"^!\[no-alignment\]\(\{\{ '(/assets/images/updates/(\d{4})/((?:\d{2}-)?[a-z]+)/([^']+))' \| absolute_url \}\}\)$"
 )
 IMG_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
 WARN_MB, MAX_MB = 50, 100  # GitHub warns >50 MB and rejects >100 MB per file
@@ -37,12 +37,13 @@ def main():
 
     fname = os.path.basename(a.path)
     m = re.match(r"^(\d{4})-(\d{2})-(\d{2})-([a-z]+)\.md$", fname)
-    year = month = None
+    year = month = img_month = None
     if not m:
         p("ERROR", 0, f"filename '{fname}' is not YYYY-MM-DD-<month>.md")
     else:
         y, mo, d, name = int(m[1]), int(m[2]), int(m[3]), m[4]
         year, month = y, name
+        img_month = f"{mo:02d}-{name}"  # image folder, e.g. 04-april
         last = calendar.monthrange(y, mo)[1]
         if d != last:
             p("ERROR", 0, f"filename day {d:02d} should be the last day of the month ({last:02d})")
@@ -119,8 +120,8 @@ def main():
             else:
                 url, iy, imon, f = g[1], g[2], g[3], g[4]
                 referenced.add(url)
-                if year and (int(iy) != year or imon != month):
-                    p("ERROR", n, f"image is in {iy}/{imon}/ but the update is {year}/{month}")
+                if year and (int(iy) != year or imon != img_month):
+                    p("ERROR", n, f"image is in {iy}/{imon}/ but should be in {year}/{img_month}/")
                 if os.path.splitext(f)[1].lower() not in IMG_EXT:
                     p("ERROR", n, f"suspicious image extension: {f}")
                 check_file(repo, url, n, p)
@@ -170,16 +171,16 @@ def main():
 
     # Unreferenced images in this month's folder
     if year and month:
-        folder = os.path.join(repo, "assets/images/updates", str(year), month)
+        folder = os.path.join(repo, "assets/images/updates", str(year), img_month)
         if os.path.isdir(folder):
             for f in sorted(os.listdir(folder)):
                 if f.startswith("."):
                     continue
-                url = f"/assets/images/updates/{year}/{month}/{f}"
+                url = f"/assets/images/updates/{year}/{img_month}/{f}"
                 if url not in referenced:
                     p("INFO", 0, f"image in folder but not used in the post: {f}")
         else:
-            p("ERROR", 0, f"image folder does not exist: assets/images/updates/{year}/{month}/")
+            p("ERROR", 0, f"image folder does not exist: assets/images/updates/{year}/{img_month}/")
 
     order = {"ERROR": 0, "WARN": 1, "INFO": 2}
     problems.sort(key=lambda x: (order[x[0]], x[1]))

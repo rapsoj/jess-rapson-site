@@ -1,6 +1,6 @@
 ---
 name: review-update
-description: Review a monthly update draft in _drafts/ and publish it. Moves it into _updates/, fixes image paths, formatting and Markdown/Liquid syntax, copy-edits spelling (British English), grammar and flow while keeping Jess's voice, makes sure technical terms are explained or linked, then checks which existing project posts the update discusses and runs update-project on each, using only that update. Finally it commits and pushes the update and the project posts together, automatically, so the live site updates. It stops only to ask about open questions. Use when the user asks to review, proofread, finish, publish or post an update or draft, or names a month's update.
+description: Review a monthly update draft in _drafts/ and publish it. Moves it into _updates/, fixes image paths, formatting and Markdown/Liquid syntax, copy-edits spelling (British English), grammar and flow while keeping Jess's voice, makes sure obscure technical terms are explained (adding links only sparingly), then checks which existing project posts the update discusses and runs update-project on each, using only that update. Finally it commits and pushes the update and the project posts together, automatically, so the live site updates. It stops only to ask about open questions. Use when the user asks to review, proofread, finish, publish or post an update or draft, or names a month's update.
 ---
 
 # Review and publish a monthly update
@@ -38,7 +38,7 @@ The script only reports; it never edits. It checks the filename and front matter
 ### Image paths
 - Every image uses exactly this form, with the caption on the next line:
   ```
-  ![no-alignment]({{ '/assets/images/updates/YYYY/<month>/name.png' | absolute_url }})
+  ![no-alignment]({{ '/assets/images/updates/YYYY/MM-<month>/name.png' | absolute_url }})
   *Caption in italics.*
   ```
 - Paths are case-sensitive on GitHub Pages (`photo.JPG` ≠ `photo.jpg`), even though macOS isn't. Match the real filename exactly. Correct typos such as `weird.pngp` → `weird.png` when the intended file is clear.
@@ -47,7 +47,7 @@ The script only reports; it never edits. It checks the filename and front matter
 - **Unused images** in the folder: list them for the user. Don't delete them.
 - **Large and HDR images**: fix them automatically, without asking, before running the final checks:
   ```bash
-  .claude/skills/review-update/scripts/shrink_images.sh assets/images/updates/<year>/<month> <scratchpad>/<month>-originals
+  .claude/skills/review-update/scripts/shrink_images.sh assets/images/updates/<year>/<MM>-<month> <scratchpad>/<month>-originals
   ```
   It resizes images over 2400 px on the longest side and converts HDR photos to sRGB (HDR ones look grey and dim on many desktop screens), in place, keeping each name and format. It saves the full-size originals to the backup folder first. Fix any `ERROR` or `SKIP` line. In step 5, report the folder size before and after. GitHub rejects files over 100 MB, so nothing that big can be left.
 
@@ -87,16 +87,17 @@ Never turn prose into a bulleted or numbered list whose items start with bold te
 
 ### Technical terms and jargon
 
-Write for a curious reader who isn't in Jess's field. Every technical term, acronym, method, institution or niche reference needs to be **explained or linked** the first time it appears. If it's already explained or linked, leave it alone.
+Write for a curious reader who isn't in Jess's field, but **add links sparingly**. Jess has said earlier runs added too many Wikipedia links. The default is to add nothing: only step in when a term is obscure enough that a typical reader would be lost without help. If it's already explained or linked, leave it alone. Never remove links Jess wrote herself.
 
-- **What counts**: ML/AI and statistics terms (*RAG, autoregressive, PCA, random forest, non-autoregressive*), policy and economics jargon (*SOEs, rent-seeking, CSOs*), lesser-known organisations (*ITU, HOT OSM, MoEF*), and hobby jargon (*Sports Diver, cave diving*). Everyday words and things most readers will know (*AI, Google, Toronto*) don't need anything.
-- **How to fix it**, in the house style the published updates use:
-  - **Link** the term to a good explainer, usually its Wikipedia page or the organisation's official site: `[random forest](https://en.wikipedia.org/wiki/Random_forest)`. Use a stable, reputable source, never a paywalled page or an SEO blog.
-  - **Spell out acronyms** on first use, with the acronym in brackets: *combined sewer overflows (CSOs)*, *Ministry of Economy and Finance (MoEF)*.
-  - **Add a short gloss** in parentheses or after a dash when a link alone wouldn't help the sentence make sense, keeping it light and in her voice: *PCA (a way of compressing lots of variables into a few)*.
-  - If a term was explained in an **earlier update**, linking to that update (full `https://jess-rapson.com/updates/...` URL) is good, as `[BioScanCast](https://jess-rapson.com/updates/2026-04-30-april/)` does.
-- Explain or link only the **first** occurrence, and don't over-link: aim for one link per term, and avoid stacking links in a single sentence.
-- **Check every link you add**: make sure the page exists and is about the right thing (fetch it, or for Wikipedia, check the exact article title). Don't guess URLs. If you can't verify a link, use a gloss instead.
+- **Obscure enough to need help**: specialist methods and jargon (*non-autoregressive*, *rent-seeking*, *decompression illness*), and unfamiliar acronyms (*CSOs*, *MoEF*).
+- **Leave alone**: books, authors, films, artists, places, museums, well-known journals and organisations, species, everyday hobbies, and anything a reader can follow from context or would recognise (*machine learning*, *Nature Communications*, *The Yellow Wallpaper*). Being on Wikipedia is not a reason to link something.
+- **How to help**, in this order of preference:
+  1. **Spell out the acronym** on first use, with the acronym in brackets: *combined sewer overflows (CSOs)*.
+  2. **Add a short gloss** in a few words, light and in her voice: *PCA (a way of compressing lots of variables into a few)*.
+  3. **Link an earlier update** that explained it (full `https://jess-rapson.com/updates/...` URL).
+  4. **Link an outside page** only when the concept is obscure and a few words can't explain it. Prefer the official site, and use Wikipedia as the last resort.
+- Expect **zero to two new outside links** in a whole update. If you have more, cut the least obscure. Use a gloss or a link, not both, and only on the first occurrence.
+- **Check every link you add**: make sure the page exists and is about the right thing. Don't guess URLs. If you can't verify a link, use a gloss instead.
 - If you don't know what a term means in Jess's context (an internal project name, an in-joke), **ask** rather than guessing.
 - In step 5, list the terms you linked or glossed (term → link or gloss), so the user can veto any.
 
@@ -131,7 +132,7 @@ Pushing to `updates` publishes the site: `.github/workflows/auto-merge.yml` merg
 - Push automatically once step 5's open questions are settled, step 6 is done and `check_update.py` shows no ERRORs. The user has asked for this, so don't wait for confirmation.
 - Commit the update with its images, then each project post separately, and push once:
   ```bash
-  git add _updates/<file>.md assets/images/updates/<year>/<month>/
+  git add _updates/<file>.md assets/images/updates/<year>/<MM>-<month>/
   git commit -m "Add <Month YYYY> update"
   git add _posts/<post>.md
   git commit -m "Update <project> project post from <Month YYYY> update"   # once per post

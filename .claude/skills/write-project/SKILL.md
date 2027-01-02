@@ -90,7 +90,7 @@ Edit the post in place. Keep the front matter, the summary sentence, the `<style
 
 **Images**: use the update images from your source map wherever they illustrate the story. Point at them where they already live, and don't copy them:
 ```
-![no-alignment]({{ '/assets/images/updates/2025/june/tents.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/06-june/tents.png' | absolute_url }})
 *Caption in italics on the very next line.*
 ```
 - **Image paths are case-sensitive on the live site** (GitHub Pages), although macOS isn't. Copy each path exactly as git tracks it (`git ls-files assets/images/... | grep -i <name>`), including the extension case (`.JPG` ≠ `.jpg`). `check_post.py` reports an ERROR when a path's case doesn't match the file on disk, when git tracks the file under a different case (fix it with the `git mv -f` it suggests, which also fixes other pages that use the file), or when the image isn't committed. A new or renamed image has to be staged with the post.
