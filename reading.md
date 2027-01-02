@@ -7,6 +7,8 @@ sub_title: Books and other works I've read.
 
 | Book | Date finished |
 |:-----|--------------:|
+| A Pale View of Hills (1982) | Dec 29, 2026 |
+| Machines of Loving Grace (2024) | Dec 26, 2026 |
 | Pathogen Early Warning: A Progress Report & Path Forward (2022) | Dec 20, 2026 |
 | Five Ways to Forgiveness (2015) | Dec 16, 2026 |
 | Kama Sutra (c. 300, trans. 1883) | Dec 12, 2026 |
