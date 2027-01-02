@@ -30,7 +30,7 @@ You improve the search visibility of jess-rapson.com, Jess Rapson's personal sit
 The established format for a photo of Jess, with the caption on the very next line:
 
 ```
-<img src="{{ '/assets/images/updates/2025/march/jessica-rapson-rules-as-code-presentation-paris.jpg' | absolute_url }}" alt="Jessica Rapson presenting on Rules as Code at the French Ministry for Europe and Foreign Affairs in Paris" loading="lazy" decoding="async">
+<img src="{{ '/assets/images/updates/2025/03-march/jessica-rapson-rules-as-code-presentation-paris.jpg' | absolute_url }}" alt="Jessica Rapson presenting on Rules as Code at the French Ministry for Europe and Foreign Affairs in Paris" loading="lazy" decoding="async">
 *Here I go, presenting again.*
 ```
 

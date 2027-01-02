@@ -39,7 +39,7 @@ The simulator needs a lot of housing market data, and getting it was the first h
 
 I also finished coding the multi-headed [transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) mechanism underlying the simulator, which was fun (my first time implementing a transformer!). The model takes panel data of socio-economic indicators for 27 census metropolitan areas, compresses them with [principal component analysis](https://en.wikipedia.org/wiki/Principal_component_analysis) (a way of squashing lots of correlated variables into a few), and learns to predict the New Housing Price Index.
 
-![no-alignment]({{ '/assets/images/updates/2024/may/housingnet.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/05-may/housingnet.png' | absolute_url }})
 *My untested hypothesis is that there is a positive correlation between giving a model a cute name and its probability of being used.*
 
 # Where It Stands

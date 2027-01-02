@@ -76,7 +76,7 @@ Language models are certainly "there" in terms of their ability to [retrieve inf
 
 So the design goal was simple to state: take everything known about the SOEs (including the existing SOE reform reports) and output specific, actionable recommendations that are in line with World Bank research and within the MoEF's legal mandate.
 
-![no-alignment]({{ '/assets/images/updates/2026/june/moef.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2026/06-june/moef.png' | absolute_url }})
 *The model-decision-impact workflow. Data on the SOEs goes in, the model scores each one and drafts recommendations and briefs, and the MoEF stays firmly in charge of the decisions.*
 
 The workflow above is built around the ministry's decisions rather than around the model. The platform ingests SOE registry data, financial statements, governance and audit reports, and sector and news signals. It then refreshes each SOE's profile and scores it on productivity, governance, financial risk and reform progress, before generating recommendations and briefs. Those outputs land in an MoEF decision layer, where reviewers check for priority triggers: low productivity or weak financial performance leads to a performance improvement plan; losses, rising debt or repeated fiscal support lead to a financial recovery review; and governance risks or audit findings lead to a governance intervention. Anything else gets routine monitoring or a summary briefing. Implementation is then tracked, and the whole cycle repeats whenever new data comes in or a review is scheduled.

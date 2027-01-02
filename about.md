@@ -32,10 +32,10 @@ You can see the rest on my [projects page](https://jess-rapson.com/posts/).
 
 I've spoken about AI and public policy at the [ITU AI for Good Global Summit](https://jess-rapson.com/updates/2026-07-31-july/) in Geneva, the [French Ministry for Europe and Foreign Affairs](https://jess-rapson.com/updates/2025-03-31-march/) in Paris and [ICPAC](https://jess-rapson.com/updates/2026-01-31-january/) in Nairobi, and live on [BBC News](https://jess-rapson.com/updates/2024-06-29-june/) from the 2024 G7 Summit. There's a fuller list on my [mentions page](https://jess-rapson.com/mentions/).
 
-<img src="{{ '/assets/images/updates/2026/january/jessica-rapson-icpac-nairobi.jpg' | absolute_url }}" alt="Jessica Rapson presenting the INFLOW-AI flood forecasting model to engineers at ICPAC in Nairobi" loading="lazy" decoding="async">
+<img src="{{ '/assets/images/updates/2026/01-january/jessica-rapson-icpac-nairobi.jpg' | absolute_url }}" alt="Jessica Rapson presenting the INFLOW-AI flood forecasting model to engineers at ICPAC in Nairobi" loading="lazy" decoding="async">
 *Presenting INFLOW-AI at ICPAC in Nairobi, January 2026.*
 
-<img src="{{ '/assets/images/updates/2024/june/jessica-rapson-bbc-live-interview-g7-puglia.png' | absolute_url }}" alt="Jess Rapson, Senior Researcher at the G7 Research Group, speaking live on BBC News from the 2024 G7 Summit in Italy" loading="lazy" decoding="async">
+<img src="{{ '/assets/images/updates/2024/06-june/jessica-rapson-bbc-live-interview-g7-puglia.png' | absolute_url }}" alt="Jess Rapson, Senior Researcher at the G7 Research Group, speaking live on BBC News from the 2024 G7 Summit in Italy" loading="lazy" decoding="async">
 *Live on BBC News from the 2024 G7 Summit in Italy.*
 
 ## Education

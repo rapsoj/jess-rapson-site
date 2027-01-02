@@ -38,7 +38,7 @@ In [June 2024](https://jess-rapson.com/updates/2024-06-29-june/), I was invited 
 ![GIF Title](https://media.giphy.com/media/STWeGOKvTysVq4GatY/giphy.gif)
 *It's very beautiful to watch the flow patterns of the Nile, breathing and pulsing as if it were a living organism.*
 
-![no-alignment]({{ '/assets/images/updates/2024/june/prelim-results.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/06-june/prelim-results.png' | absolute_url }})
 *Preliminary results from the first ConvLSTM model, tentatively called NileNet. It later grew up into INFLOW-AI.*
 
 That preliminary model turned into almost a full year as my primary project, and one of the most impactful projects I've worked on so far.
@@ -47,18 +47,18 @@ That preliminary model turned into almost a full year as my primary project, and
 
 The floods in South Sudan are of particular concern due to the extreme vulnerability of the populations living alongside the river and the extreme flood extents produced by the White Nile. Large portions of the country, including the Bentiu refugee camp, have experienced flooding for several years, ever since unprecedented flooding in 2021 engulfed the camp and surrounding areas and never fully receded. Being able to predict the patterns of these floods has the potential to improve major decisions on settlements, aid distribution, and evacuation procedures.
 
-![no-alignment]({{ '/assets/images/updates/2024/july/nile-flooding.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/07-july/nile-flooding.png' | absolute_url }})
 *In 2024, the Sudd basin was flooded much more than normal in a way that no model was able to predict. The challenge was to build a model that can predict these kinds of extreme events without any equivalent samples in the training data.*
 
 The primary challenge of the data is that the issue being modelled (extreme flooding events) may not have occurred yet. While the Sudd basin has been inundated beyond normal levels for several years, the 2024 flood situation was unprecedented and was not predicted by any existing models. According to the [TAMSAT](https://www.tamsat.org.uk/) rainfall data, 2024 had the highest cumulative rainfall anomaly of any year on record. So the question at hand was: if a similarly unprecedented situation were to occur several years from now, could the model predict it?
 
-![no-alignment]({{ '/assets/images/updates/2024/september/rainfall.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/09-september/rainfall.png' | absolute_url }})
 *According to the TAMSAT data, 2024 had the highest cumulative rainfall anomaly of any year on record.*
 
-![no-alignment]({{ '/assets/images/updates/2024/july/percent-inundated.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/07-july/percent-inundated.png' | absolute_url }})
 *The prediction challenge is that while some areas of the basin are always inundated, there are a very small portion of crucial areas (mainly refugee camps and other human settlements) that are flooded, but only very rarely.*
 
-![no-alignment]({{ '/assets/images/updates/2024/july/rare-inundation.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/07-july/rare-inundation.png' | absolute_url }})
 *A model that can predict when these areas will be inundated would be instrumental in allocating aid. In addition, aid agencies are interested in knowing when/why the current high levels of flooding will dissipate.*
 
 Given the potential stakes (possibly affecting aid allocations, relocation recommendations, and budgeting), I wanted to be absolutely certain that the model performed as well as possible.
@@ -85,13 +85,13 @@ Testing extreme values was done by excluding the 2024 flooding situation complet
 
 One of the core improvements turned out to be a very simple one, borrowed from basic time series methods: [seasonally differencing](https://otexts.com/fpp3/stationarity.html) the target. Instead of predicting the raw flood extent, the model predicts the change relative to the usual seasonal pattern. This forces the out-of-sample extreme distribution to look much more like the typical case the model was trained on, and the benefit is even bigger when predicting recursively (by summing the predicted changes).
 
-![no-alignment]({{ '/assets/images/updates/2025/may/rc3-1.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/05-may/rc3-1.png' | absolute_url }})
 *Seasonally differencing the targets: one of the core improvements for predicting out-of-sample extremes.*
 
-![no-alignment]({{ '/assets/images/updates/2025/october/dphil1.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/10-october/dphil1.png' | absolute_url }})
 *Example of out-of-sample extreme values (OSEV) for White Nile inundation extent in South Sudan.*
 
-![no-alignment]({{ '/assets/images/updates/2025/october/dphil3.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/10-october/dphil3.png' | absolute_url }})
 *Before differencing, the test data (orange) looks nothing like the training data (blue) and contains 35 values more than five standard deviations outside it. After differencing, it contains none.*
 
 The model I originally deployed, INFLOW-AI, works in two stages (I've since changed some of the details, more on that below). First, a temporal model: a [transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) predicts the percentage of the total area that will be flooded in each dekad (a roughly ten-day period). Uncertainty comes from [Monte Carlo dropout](https://arxiv.org/abs/1506.02142), which gives a best case, a likely case and a worst case.
@@ -100,25 +100,25 @@ Second, a spatial model: a ConvLSTM trained on spatio-temporal data for the regi
 
 The spatial model was the harder of the two to evaluate. Unlike the temporal model, there was no existing baseline model to compare it to, so for [a long time](https://jess-rapson.com/updates/2024-09-30-september/) the only comparisons available were default baselines like the persistence model (predict the same flooding as the previous dekad) and the constant-fill model (predict the same area of flooding as the temporal model, filling in the regions that are historically more likely to be flooded first). Both of these are quite bad, and thus quite easy to beat, which can misleadingly make a model look better than it actually is. I avoided showing the spatial results too much in meetings until I could assess them more honestly.
 
-![no-alignment]({{ '/assets/images/updates/2024/september/model-metrics.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/09-september/model-metrics.png' | absolute_url }})
 *Early spatial results beat the baselines, but since the baselines were bad to begin with, that alone said little about how useful the model would be.*
 
 # Results
 
 The real test came during the 2024 flood season itself. By [November 2024](https://jess-rapson.com/updates/2024-11-30-november/), I could look back at the predictions I had made for September and October and compare them with what the satellites actually observed.
 
-![no-alignment]({{ '/assets/images/updates/2024/november/predictions.jpg' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/11-november/predictions.jpg' | absolute_url }})
 *Predicted flood coverage (red, with 95% confidence interval) against MODIS satellite observations (blue) for the 2024 flood season. Highly accurate, and in a record-breaking year.*
 
 On the full evaluation, the seasonally differenced transformer was the best temporal model on the test set and had the lowest squared error on the extreme values (while the same transformer without differencing was the worst by a long way). The two-stage ConvLSTM spatial model beat both the historic average and persistence baselines, most clearly on precision.
 
-![no-alignment]({{ '/assets/images/updates/2025/october/dphil4.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/10-october/dphil4.png' | absolute_url }})
 *Results for both stages: the seasonally differenced transformer beats the alternatives, and the two-stage ConvLSTM beats the baselines.*
 
-![no-alignment]({{ '/assets/images/updates/2025/july/metrics.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/07-july/metrics.png' | absolute_url }})
 *Classification metrics for the INFLOW-AI local spatial interpolation models and the ConvLSTM model predictions. The best score for each metric is bolded.*
 
-![no-alignment]({{ '/assets/images/updates/2025/july/radar.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/07-july/radar.png' | absolute_url }})
 *The same comparison against the historic average and the persistence model. (Technically the same thing as the chart above with less information, but aren't radar charts fun?)*
 
 All in all, the model thoroughly beats all the available baselines, which hopefully justifies its cost in terms of my grant and time. The full methodology and evaluation are in the [paper](https://egusphere.copernicus.org/preprints/2026/egusphere-2026-66/egusphere-2026-66.pdf).
@@ -127,30 +127,30 @@ All in all, the model thoroughly beats all the available baselines, which hopefu
 
 In [January 2025](https://jess-rapson.com/updates/2025-01-31-january/), I fully deployed the model ([available on GitHub](https://github.com/rapsoj/INFLOW-AI)), to be run through [JASMIN](https://jasmin.ac.uk/about/) so that the predictions are live and accessible to the humanitarian agencies using them to make funding and deployment decisions. By [April](https://jess-rapson.com/updates/2025-04-30-april/), I attended a UNHCR presentation where the model was referenced, with no need for me to present at all, because the entire process was automated.
 
-![no-alignment]({{ '/assets/images/updates/2025/april/un-presentation.jpg' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/04-april/un-presentation.jpg' | absolute_url }})
 *Pleased to see the model having a direct impact on decision-making.*
 
 One last major addition before I let the model go: a [trigger mechanism](https://jess-rapson.com/updates/2025-05-31-may/) that alerts humanitarian agencies when the forecasted flood is predicted to exceed a given threshold change from that year's dry season. The model is now linked to the IFRC's [Early Action Protocol for floods in South Sudan](https://reliefweb.int/report/south-sudan/south-sudan-floods-early-action-protocol-operation-no-mdrss017): a pre-agreed plan for which actions to take when a forecast crosses a threshold. In practice, this means [humanitarian funding](https://go-api.ifrc.org/api/downloadfile/93644/MDRSS017sEAP) is released to the South Sudan Red Cross when the predicted flood extent crosses a threshold of severity relative to the current year's dry season baseline.
 
-![no-alignment]({{ '/assets/images/updates/2025/may/rc3-3.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/05-may/rc3-3.png' | absolute_url }})
 *The trigger mechanism, which alerts humanitarian agencies when the forecast flood exceeds a set change from the dry season.*
 
 In [July 2025](https://jess-rapson.com/updates/2025-07-31-july/), I put the final touches on the spatial model and deployed it to JASMIN as well. Our collaborators at [Médecins Sans Frontières (MSF)](https://www.msf.org/) were very keen to get it, as it can inform decisions at a highly granular level (whereas the temporal model is more useful for high-level funding decisions and advocacy). They worked directly with me on the maps the model automatically produces roughly every ten days, to find the version that is most useful to people on the ground.
 
-![no-alignment]({{ '/assets/images/updates/2025/july/ssd.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/07-july/ssd.png' | absolute_url }})
 *All three forecast scenarios on a single map. The worst case uses the top 95th percentile of the temporal prediction to set how many pixels the spatial model fills, the best case uses the bottom 95th percentile, and the likely case uses the median.*
 
-![no-alignment]({{ '/assets/images/updates/2025/july/unity.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/07-july/unity.png' | absolute_url }})
 *Zooming in on Unity State and the MSF projects located there.*
 
 Along the way, I presented the work at the Red Cross "Long Night of Research" (a 24-hour presentation marathon, where my 7.00 AM slot suited neither American nor European audiences, though one Red Cross employee emailed afterwards to say thanks), went back to Reading to present it to one of the project funders, and wrote up the methodology paper for *[Geoscientific Model Development](https://www.geoscientific-model-development.net/)*. In [January 2026](https://jess-rapson.com/updates/2026-01-31-january/), I presented it at the INFLOW workshop in Nairobi (twice), then for two straight hours (!!) to engineers at [ICPAC](https://www.icpac.net/) (the IGAD Climate Prediction & Applications Centre).
 
-<img src="{{ '/assets/images/updates/2026/january/jessica-rapson-icpac-nairobi.jpg' | absolute_url }}" alt="Jessica Rapson presenting the INFLOW-AI flood forecasting model to engineers at ICPAC in Nairobi" loading="lazy" decoding="async">
+<img src="{{ '/assets/images/updates/2026/01-january/jessica-rapson-icpac-nairobi.jpg' | absolute_url }}" alt="Jessica Rapson presenting the INFLOW-AI flood forecasting model to engineers at ICPAC in Nairobi" loading="lazy" decoding="async">
 *Presenting INFLOW-AI to engineers at ICPAC in Nairobi.*
 
 In [July 2026](https://jess-rapson.com/updates/2026-07-31-july/), I was invited to present at the [International Telecommunication Union](https://en.wikipedia.org/wiki/International_Telecommunication_Union)'s AI for Good Global Summit in Geneva, on a panel about AI for early warnings. INFLOW-AI was one of the few models being showcased that was actually deployed in the field.
 
-<img src="{{ '/assets/images/updates/2026/july/jessica-rapson-ai-for-good-global-summit-panel-geneva.png' | absolute_url }}" alt="Jessica Rapson on a panel about AI for disaster resilience at the ITU AI for Good Global Summit in Geneva" loading="lazy" decoding="async">
+<img src="{{ '/assets/images/updates/2026/07-july/jessica-rapson-ai-for-good-global-summit-panel-geneva.png' | absolute_url }}" alt="Jessica Rapson on a panel about AI for disaster resilience at the ITU AI for Good Global Summit in Geneva" loading="lazy" decoding="async">
 *My panel at the AI for Good Global Summit.*
 
 The model itself has also kept changing. The deployed flood extent forecasting model is now non-[autoregressive](https://en.wikipedia.org/wiki/Autoregressive_model): it no longer uses past flood extent itself to predict future extent, since it was overfitting on that variable instead of learning from the physical drivers of flooding. It also no longer uses [principal component analysis (PCA)](https://en.wikipedia.org/wiki/Principal_component_analysis), and it constantly retrains and re-evaluates its performance as new data comes in, so the model weights always stay up to date with the newest data.

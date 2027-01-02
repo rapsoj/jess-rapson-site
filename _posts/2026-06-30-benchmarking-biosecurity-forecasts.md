@@ -71,7 +71,7 @@ Spotting an outbreak early means keeping an eye on a lot of sources at once: new
 
 They're also limited by their own domain. Biosecurity threats vary so widely that it's unlikely any single expert will know about all of them.
 
-![no-alignment]({{ '/assets/images/updates/2025/december/domains3.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/12-december/domains3.png' | absolute_url }})
 *A slide from a [talk I gave in December 2025](https://jess-rapson.com/updates/2025-12-31-december/) on where AI could be most useful. I rated biosecurity as very important and fairly neglected, but not especially tractable.*
 
 If an LLM can do some of this monitoring, surveillance could become much cheaper. But that's a big if, and the only convincing way to find out is to test it against the experts.
@@ -80,7 +80,7 @@ If an LLM can do some of this monitoring, surveillance could become much cheaper
 
 Development [kicked off in March 2026](https://jess-rapson.com/updates/2026-03-31-march/). The pipeline starts with a forecasting question and has five stages. The search stage scans the internet and relevant government websites, and the filtering stage narrows the results down to sources that are reliable and non-redundant. The extraction stage converts those pages to text. The insight stage then pulls out key events and case numbers with their dates, and the forecasting stage uses these to answer the question, with a confidence level attached.
 
-![no-alignment]({{ '/assets/images/updates/2026/april/bioscancast.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2026/04-april/bioscancast.png' | absolute_url }})
 *The BioScanCast pipeline, from forecasting question to prediction. Green boxes use an LLM, grey boxes are plain Python.*
 
 We wrote the search and filtering stages [in April](https://jess-rapson.com/updates/2026-04-30-april/), and connected them so the output of one feeds directly into the other. By the time of the trial, the tool also had source-quality checks, custom scraping for dashboards, and the option to look back at its own past insights.
@@ -89,7 +89,7 @@ We wrote the search and filtering stages [in April](https://jess-rapson.com/upda
 
 In [June 2026](https://jess-rapson.com/updates/2026-06-30-june/) we officially launched a live trial with the Biosecurity Forecasting Group. Approximately 40 biosecurity experts are competing against our model to forecast the outcomes of 25 actively developing risks, such as measles incidence in North America and [mpox](https://en.wikipedia.org/wiki/Mpox) outbreaks.
 
-![no-alignment]({{ '/assets/images/updates/2026/june/outbreak_open.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2026/06-june/outbreak_open.png' | absolute_url }})
 *The advertisement for the forecasting round, officially the Outbreak Open.*
 
 There is a third competitor too: a "baseline" model that just uses [Perplexity](https://www.perplexity.ai/) (an AI search engine) to do live research, with none of our custom scaffolding. If BioScanCast can't beat that, all the extra engineering wasn't worth much.

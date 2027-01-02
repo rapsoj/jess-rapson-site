@@ -56,12 +56,12 @@ That chance came in [July 2025](https://jess-rapson.com/updates/2025-07-31-july/
 
 This meant turning the tool from a news monitor into something that performs **jurisdictional scans**, i.e. comparing policies across different regions. The [restructured pipeline](https://jess-rapson.com/updates/2025-08-31-august/) takes a list of jurisdictions and a list of policies and loops through every pair. For each one, it searches the internet and relevant government websites, uses an LLM to filter the results down to relevant (and preferably official and reputable) sources, scrapes and converts those pages to text, and then has an LLM classify the policy as fully implemented, partially implemented or not implemented, along with notes and source URLs. The output is a CSV of policy statuses.
 
-![no-alignment]({{ '/assets/images/updates/2025/august/leximine.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/08-august/leximine.png' | absolute_url }})
 *The LexiMine pipeline, restructured for jurisdictional scans. Grey boxes are plain Python; green boxes are where the LLM comes in.*
 
 By [September 2025](https://jess-rapson.com/updates/2025-09-30-september/), the AMR tracking team had completed and deployed the tool on HuggingFace. It can instantly compare any set of policies, at any level of detail, across any set of jurisdictions, with a specific application in identifying gaps in the vaccine approval process across ASEAN countries.
 
-![no-alignment]({{ '/assets/images/updates/2025/september/deep-resevoir.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/09-september/deep-resevoir.png' | absolute_url }})
 *The deployed interface: pick your models, list some countries and policies, and press the button.*
 
 # What Came Next

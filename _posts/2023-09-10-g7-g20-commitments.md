@@ -94,7 +94,7 @@ Increasing G7 effectiveness by leveraging patterns associated with higher probab
 
 In 2024 I went back to the model at the [G7 Summit in Puglia](https://jess-rapson.com/updates/2024-06-29-june/), where I spent my time adding electoral cycles as a predictor, given the upcoming legislative election in France. From this, we were able to find that changes of power in legislative or executive branches are associated with a lower probability of meeting G7 commitments.
 
-<img src="{{ '/assets/images/updates/2024/june/jessica-rapson-g7-puglia-summit.jpg' | absolute_url }}" alt="Jessica Rapson attending the 2024 G7 Summit in Puglia, Italy" loading="lazy" decoding="async">
+<img src="{{ '/assets/images/updates/2024/06-june/jessica-rapson-g7-puglia-summit.jpg' | absolute_url }}" alt="Jessica Rapson attending the 2024 G7 Summit in Puglia, Italy" loading="lazy" decoding="async">
 *The symbol for G7 Puglia was an olive tree with seven branches representing each of the G7 members.*
 
 # Impact

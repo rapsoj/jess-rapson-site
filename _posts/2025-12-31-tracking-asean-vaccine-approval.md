@@ -76,7 +76,7 @@ To find the gaps, you first need to know what each country's policies actually a
 
 The [new version](https://jess-rapson.com/updates/2025-08-31-august/) of the tool takes a list of jurisdictions and a list of policies, and loops through every pair. For each one, it searches the internet and relevant government websites. An LLM then picks out the relevant results, prioritising official and reputable sources. Those pages are scraped or downloaded and converted to plain text, and a second LLM query decides whether the policy is fully implemented, partially implemented or not implemented. It also extracts notes and the source URLs.
 
-![no-alignment]({{ '/assets/images/updates/2025/august/leximine.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/08-august/leximine.png' | absolute_url }})
 *The pipeline for a jurisdictional scan. The LLM only does the green boxes; everything in grey is ordinary Python.*
 
 The LLM is only used for the two steps that need some judgement: deciding what's relevant, and deciding what it means.
@@ -85,7 +85,7 @@ The LLM is only used for the two steps that need some judgement: deciding what's
 
 By [September 2025](https://jess-rapson.com/updates/2025-09-30-september/) the team had completed the tool and deployed it on HuggingFace. Although it was built with gaps in the ASEAN vaccine approval process in mind, it can compare any set of policies, at any level of detail, across any set of countries.
 
-![no-alignment]({{ '/assets/images/updates/2025/september/deep-resevoir.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2025/09-september/deep-resevoir.png' | absolute_url }})
 *The finished interface. List some countries, list some policies, and get back a table with a status, an explanation and a source for each pair.*
 
 The tool has fairly substantial limitations (it is not an oracle). I'd put it at [roughly the level of a junior analyst](https://jess-rapson.com/updates/2025-12-31-december/), which is good enough to effectively automate that role for this project.

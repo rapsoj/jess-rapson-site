@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".avif"}
-NAME = re.compile(r"(\d{4})-\d{2}-\d{2}-([a-z]+)\.md")
+NAME = re.compile(r"(\d{4})-(\d{2})-\d{2}-([a-z]+)\.md")
 PLACEHOLDER = "/assets/images/updates/year/month/image.png"
 
 
@@ -22,7 +22,7 @@ def process(draft, dry_run):
     if not match:
         print(f"{draft.name}: skipped (no YYYY-MM-DD-month.md name)")
         return
-    url = "/assets/images/updates/{}/{}/".format(*match.groups())
+    url = "/assets/images/updates/{}/{}-{}/".format(*match.groups())
     folder = ROOT / url.strip("/")
     if not folder.is_dir():
         print(f"{draft.name}: skipped (no folder {url})")

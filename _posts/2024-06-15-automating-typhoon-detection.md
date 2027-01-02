@@ -34,7 +34,7 @@ A few months before this project, I wrote a report for the [Foreign, Commonwealt
 
 So, two days of focused programming later, I finished StormSpyder.
 
-![no-alignment]({{ '/assets/images/updates/2024/may/stormspyder.png' | absolute_url }})
+![no-alignment]({{ '/assets/images/updates/2024/05-may/stormspyder.png' | absolute_url }})
 *"Spider" is a name commonly given to web crawlers.*
 
 # The Problem
